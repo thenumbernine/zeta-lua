@@ -83,7 +83,7 @@ end
 
 Game.startPosIndex = 0
 function Game:getStartPos()
-	local startPositions = self.level.spawnInfos:filter(function(spawnInfo)
+	local startPositions = self.level.spawnInfos:filteri(function(spawnInfo)
 		return spawnInfo.spawn == 'base.script.obj.start'
 	end):map(function(spawnInfo)
 		return spawnInfo.pos
