@@ -1,4 +1,4 @@
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
 # Zeta
 ## A Metroidvania Game
@@ -47,4 +47,4 @@ I'm dumping a whole bunch of random stuff into a platformer engine.
 	* lua-ffi-bindings
 
 Uses my lua-dist project to create cross-platform distributables.
-I've ported this manually to Android and Wii before, but still need to integrate the changes. 
+I've ported this manually to Android and Wii before, but still need to integrate the changes.
