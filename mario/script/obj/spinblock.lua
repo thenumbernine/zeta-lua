@@ -39,7 +39,7 @@ function SpinBlock:update(dt)
 				end
 			end
 		end
-		
+
 		if foundsolid then
 			self.spinEndTime = game.time + 5
 		else

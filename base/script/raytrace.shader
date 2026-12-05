@@ -34,7 +34,7 @@ uniform sampler2D fgTileTex;				// uint8_t <=> luminance_alpha, reference into t
 uniform sampler2D bgTileTex;				// uint16_t <=> luminance_alpha, reference into texpackTex
 uniform sampler2D spriteListOffsetTileTex;	// uint16_t <=> luminance_alpha, reference to spriteListTex
 
-uniform sampler2D texpackTex;				// used by fgTileTex and bgTileTex 
+uniform sampler2D texpackTex;				// used by fgTileTex and bgTileTex
 uniform vec2 texpackTexSizeInTiles;
 
 uniform sampler2D backgroundStructTex;		// used by backgroundTex, uses bgtexpackTex
@@ -60,10 +60,10 @@ float lumAlphaToUInt16(vec2 lumAlpha) {
 }
 
 vec4 applyBackgroundTex(vec4 fragColor, vec2 pos, vec2 mapTC) {
-	
+
 	// background color
 	float bgIndexV = texture(backgroundTex, mapTC).x;
-	
+
 	float bgIndex = lumToUInt8(bgIndexV);
 	if (bgIndex == 0.) return fragColor;	//TODO epsilon?
 
@@ -83,7 +83,7 @@ vec4 applyBackgroundTex(vec4 fragColor, vec2 pos, vec2 mapTC) {
 	uv /= scale;
 	uv = mod(uv, 1.);
 	uv = (uv * wh + xy) / bgtexpackTexSize;
-	
+
 	vec4 backgroundColor = texture(bgtexpackTex, uv);
 	fragColor.rgb = mix(fragColor.rgb, backgroundColor.rgb, backgroundColor.a);
 	return fragColor;
@@ -98,9 +98,9 @@ vec4 applyTileForColor(vec4 fragColor, vec2 posInTile, vec2 tileIndexV) {
 	float tj = (tileIndex - ti) / texpackTexSizeInTiles.x;
 	//ti = floor(ti + .5);
 	//tj = floor(tj + .5);
-	
+
 	// hmm, stamp stuff goes here, do I want to keep it?
-	
+
 	vec4 tileColor = texture(texpackTex, (vec2(ti, tj) + vec2(posInTile.x, 1. - posInTile.y)) / texpackTexSizeInTiles);
 	fragColor.rgb = mix(fragColor.rgb, tileColor.rgb, tileColor.a);
 	return fragColor;
@@ -171,20 +171,20 @@ vec4 applySprite(vec4 fragColor, vec2 pos, vec2 posInTile, vec2 mapTC) {
 	//now cycle through the sprites on this tile
 	spriteListOffset = spriteListOffset + 1.;
 	for (float i = 0.; i < spriteListCount; ++i) {
-		
+
 		//using GL_RG:
 		//vec2 spriteIndexV = texture(spriteListTex, vec2(.5, (spriteListOffset + .5) / spriteListMax)).xy;
 		//float spriteIndex = lumAlphaToUInt16(spriteIndexV);
 		//using GL_RGBA32F:
 		float spriteIndex = texture(spriteListTex, vec2(.5, (spriteListOffset + .5) / spriteListMax)).x;
-		
+
 		spriteListOffset = spriteListOffset + 1.;
 
 		// now use spriteIndex for lookup in the visSpriteTex to get the sprite data
 		// last, use the visSpriteTex
 		// this is hardcoded to the visSprite_t structure:
 		float u = (spriteIndex + .5) / visSpriteMax;
-		
+
 		//pull the struct
 		vec4 xywh = texture(visSpriteTex, vec2( (0. + .5) / 4., u));
 		vec4 txywh = texture(visSpriteTex, vec2( (1. + .5) / 4., u));
@@ -207,10 +207,10 @@ vec4 applySprite(vec4 fragColor, vec2 pos, vec2 posInTile, vec2 mapTC) {
 		if (uv.x >= 0. && uv.x <= 1. && uv.y >= 0. && uv.y <= 1.) {
 			uv = uv * twh + txy;
 			vec4 texColor = texture(spriteSheetTex, uv);
-		
+
 			// technically correct, but only used in the shaders that I haven't implemented in the raytracer yet.
 			//texColor *= rgba;
-			
+
 			fragColor.rgb = mix(fragColor.rgb, texColor.rgb, texColor.a);
 		}
 	}
@@ -229,7 +229,7 @@ vec4 getColorAtWorldPos(vec2 pos) {
 	fragColor = applyBgTileTex(fragColor, posInTile, mapTC);
 	fragColor = applySprite(fragColor, pos, posInTile, mapTC);
 	fragColor = applyFgTileTex(fragColor, posInTile, mapTC);
-	
+
 	//hmm, how to handle alpha, since this won't mix the same as applying these two layers separately
 	fragColor.a = 1.;
 
@@ -293,7 +293,7 @@ void main() {
 	//vec2 origin = viewport.xy + .5 * viewport.zw;
 	//origin.y += tileSizeInPixels;
 	vec2 origin = worldToViewportPos(eyePos);
-	
+
 	vec2 raypos = origin;
 	vec2 rayvel = tc - origin;
 	float raylength = length(rayvel);
@@ -302,7 +302,7 @@ void main() {
 
 	//float numSteps = 100.;
 	float numSteps = max(1., rayLInfLength);
-	//numSteps = min(numSteps, 100.);	
+	//numSteps = min(numSteps, 100.);
 	//if I have to cap the raytrace steps, then that means there are samples I'm missing, so how about I scale my step randomly to make up for it?
 
 	vec4 color = vec4(1.);
@@ -315,9 +315,9 @@ void main() {
 		raypos += raydir * dlen;
 
 		vec4 sampleColor = getColorAtViewportPos(raypos);
-	
-		
-/* TODO 
+
+
+/* TODO
 add some extra render info into the buffer on how to transform the rays at each point
 
 - transform ray direction (reflection/refraction effects)
@@ -339,19 +339,19 @@ add some extra render info into the buffer on how to transform the rays at each 
 
 		//vec3 reflectEffectSrcColor = vec3(0., 1., 0.);
 		vec3 reflectEffectSrcColor = vec3(0., 200., 0.) / 255.;
-		
+
 		float opacity = lenSq(sampleColor.rgb - effectSrcColor)
 		//+ lenSq(sampleColor.rgb - reflectEffectSrcColor)
 		;
-		
+
 		opacity -= .1;
 		opacity *= 3.;
 		opacity = clamp(opacity, 0., 1.);
 		//opacity = smoothstep(.1, .8, opacity);
-		
+
 		//float refractivity = 0.;
 		float refractivity = .05 * (1. - opacity);
-		
+
 		//opacity = 1. - sqrt(1. - opacity);	//pulls down, more at the bottom
 		//opacity *= opacity;					//pulls down, more at the top
 		//opacity = 1. - pow(1. - opacity, 1. / 8.);
@@ -374,7 +374,7 @@ add some extra render info into the buffer on how to transform the rays at each 
 		vec2 dl = vec2(.5 * (lp0 - lm0), .5 * (l0p - l0m));
 		// Sobel
 		//vec2 dl = vec2(.25 * (lpp - lmp + 2. * (lp0 -lm0) + lpm - lmm), .25 * (lpp - lpm + 2. * (l0p -l0m) + lmp - lmm));
-		
+
 		dl = normalize(dl);
 		//cheap I know
 		raydir = normalize(mix(raydir, raydir + dl, refractivity));
@@ -384,12 +384,12 @@ add some extra render info into the buffer on how to transform the rays at each 
 		if (lenSq(sampleColor.rgb - translateColor) < .01) {
 			raypos.y += tileSizeInPixels * 5.;
 		}
-		
+
 		//cheap reflections
 		if (lenSq(sampleColor.rgb - reflectEffectSrcColor) < .15) {
 			raydir = normalize(raydir - 2. * dl * dot(raydir, dl));
 			raypos = oldraypos + raydir * 2.;
-		
+
 			//and don't just reflect but also dim
 			opacity = .9;
 			sampleColor = vec4(0., 0., 0., 0.);
@@ -400,11 +400,11 @@ add some extra render info into the buffer on how to transform the rays at each 
 		//color.a = opacity;
 		color.a *= opacity;
 		//color.a = 1. - color.a * (1. - opacity);
-		
+
 		color.rgb *= 1. - color.a;
 		color.rgb += color.a * sampleColor.rgb;
 	}
-	
+
 	fragColor = vec4(color.rgb, 1.);
 
 #endif

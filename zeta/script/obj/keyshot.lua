@@ -24,7 +24,7 @@ KeyShot.drawCenter = {.5, .5}
 
 function KeyShot:init(...)
 	KeyShot.super.init(self, ...)
-	
+
 	--self.angle = self.shooter.weapon.angle
 	--self.drawMirror = self.shooter.weapon.drawMirror
 	self.angle = math.deg(math.atan2(self.vel[2], self.vel[1]))
@@ -35,8 +35,8 @@ function KeyShot:init(...)
 end
 
 KeyShot.solidFlags = KeyShot.SOLID_SHOT
-KeyShot.touchFlags = bit.bor(KeyShot.SOLID_WORLD, KeyShot.SOLID_YES, KeyShot.SOLID_NO)
-KeyShot.blockFlags = bit.bor(KeyShot.SOLID_WORLD, KeyShot.SOLID_YES)
+KeyShot.touchFlags = KeyShot.SOLID_WORLD | KeyShot.SOLID_YES | KeyShot.SOLID_NO
+KeyShot.blockFlags = KeyShot.SOLID_WORLD | KeyShot.SOLID_YES
 
 function KeyShot:touchTile(tileType, side, plane, x, y)
 	if require 'zeta.script.tile.blasterbreak':isa(tileType) then
@@ -53,19 +53,19 @@ function KeyShot:touch(other, side)
 		-- only hurt if it isn't immune to this
 		other:takeDamage(self.damage, self.shooter, self, side)
 	end
-	
+
 	if self.color
 	and require 'zeta.script.obj.door':isa(other)
-	and vec4.__eq(self.color, other.color) 
+	and vec4.__eq(self.color, other.color)
 	then
 		other.spawnInfo.color = nil
 		other.color = nil
-		-- now find any door next to us (within 1 tile) 
+		-- now find any door next to us (within 1 tile)
 		-- and (only if the color matches?)
 		-- clear that as well?
-		-- nah .... 
+		-- nah ....
 	end
-	
+
 	self.remove = true
 end
 

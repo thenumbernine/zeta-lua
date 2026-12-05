@@ -20,7 +20,7 @@ function ZetaApp:loadLevelConfig(save)
 			Level.mapTileSize[2] * levelcfg.blocksHigh,
 			3,
 			'unsigned char'):save('zeta/maps/'..levelcfg.path..'/tile.png')
-		
+
 		path('zeta/maps/'..levelcfg.path..'/init.lua'):write(path'zeta/maps/gen/init.lua':read())
 		--path('zeta/maps/'..levelcfg.path..'/init.lua'):write(path'zeta/maps/gen/gen2.lua':read())
 		path('zeta/maps/'..levelcfg.path..'/texpack.png'):write(path'zeta/maps/gen/texpack.png':read())

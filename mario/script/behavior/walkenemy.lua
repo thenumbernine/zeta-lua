@@ -21,11 +21,11 @@ local function walkEnemyBehavior(parentClass)
 
 	function WalkEnemyTemplate:update(dt)
 		local level = game.level
-		
+
 		WalkEnemyTemplate.super.update(self, dt)
-		
+
 		if self.dead then return end
-		
+
 		if self.turnsAtLedge and self.onground then
 			local tileUnderLeft = level:getTile(self.pos[1] + self.bbox.min[1] - level.pos[1], self.pos[2] - .5 - level.pos[2])
 			if not tileUnderLeft or not tileUnderLeft.solid then
@@ -39,7 +39,7 @@ local function walkEnemyBehavior(parentClass)
 				self.drawMirror = true
 			end
 		end
-		
+
 		if self.collidedLeft then
 			self.dir = 1
 			self.drawMirror = false
@@ -49,7 +49,7 @@ local function walkEnemyBehavior(parentClass)
 		end
 		self.vel[1] = self.speed * self.dir
 	end
-	
+
 	WalkEnemyTemplate.removeOnDie = false
 	function WalkEnemyTemplate:die(damage, attacker, inflicter, side)
 		self.drawFlipped = true

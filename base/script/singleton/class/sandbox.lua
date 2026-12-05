@@ -59,7 +59,7 @@ local function reloadObjClass(replaceClassName)
 		print(err..'\n'..debug.traceback())
 	end)
 end
-]] 
+]]
 
 -- argstr should be a string of ...
 -- for whether 'f' is a string or a function

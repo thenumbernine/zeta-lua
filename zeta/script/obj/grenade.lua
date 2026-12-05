@@ -19,7 +19,7 @@ Grenade.rotCenter = {.5, .5}
 
 function Grenade:init(...)
 	Grenade.super.init(self, ...)
-	
+
 	self.vel[1] = self.vel[1] * (math.random() * .2 + .9)
 	self.vel[2] = self.vel[2] * (math.random() * .2 + .9)
 	self.shooter:hasKicked(self)
@@ -39,9 +39,9 @@ function Grenade:update(dt)
 end
 
 Grenade.solidFlags = Grenade.SOLID_GRENADE
-Grenade.touchFlags = Grenade.SOLID_WORLD 
-					+ Grenade.SOLID_YES 
-					+ Grenade.SOLID_NO 
+Grenade.touchFlags = Grenade.SOLID_WORLD
+					+ Grenade.SOLID_YES
+					+ Grenade.SOLID_NO
 					+ Grenade.SOLID_GRENADE
 Grenade.blockFlags = Grenade.SOLID_WORLD
 
@@ -60,7 +60,7 @@ function Grenade:touch(other, side)
 		self.detonateTime = game.time
 	end
 --]]
-	if bit.band(other.solidFlags, self.blockFlags) == 0 then
+	if other.solidFlags & self.blockFlags == 0 then
 		return true
 	end
 	-- bounce
@@ -90,8 +90,8 @@ function Grenade:bounceOff(normal)
 	local vDotN = vx * normal[1] + vy * normal[2]
 	if vDotN >= 0 then return end	-- don't bounce if we're leaving the wall
 	local r = vDotN * (1 + self.restitution)
-	vx = vx - normal[1] * r 
-	vy = vy - normal[2] * r 
+	vx = vx - normal[1] * r
+	vy = vy - normal[2] * r
 	self.rotation = (math.random()*2-1) * 360
 	self.vel[1] = vx
 	self.vel[2] = vy
@@ -109,7 +109,7 @@ function Grenade:blast(alreadyHit)
 	self:playSound('explode2')
 	self.remove = true
 
-	-- splash damage 
+	-- splash damage
 	-- TODO ignore objects just hit by damage?
 	local force = 10
 	for _,other in ipairs(game.objs) do

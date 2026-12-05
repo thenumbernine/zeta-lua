@@ -88,19 +88,19 @@ function SavePoint:playerUse(player)
 								local texsys = modio:require 'script.singleton.texsys'
 								local Tex2D = texsys.GLTex2D
 								assert(Tex2D:isa(v))
-								
+
 								assert(v.format == gl.GL_RG)
 								assert(v.internalFormat == gl.GL_RG)
 								assert(v.type == gl.GL_UNSIGNED_BYTE)
 								local formatSize = 2	-- TODO deduce from format
-								
+
 								local size = formatSize * v.width * v.height
 								local ffi = require 'ffi'
 								local data = ffi.new('uint8_t[?]', size)
 								v:bind()
 									:getImage(data)
 									:unbind()
-								
+
 								-- TODO gl.tex getParameter?
 								--assert(v:getParameter'GL_TEXTURE_MAG_FILTER', gl.GL_NEAREST)
 								--assert(v:getParameter'GL_TEXTURE_MIN_FILTER', gl.GL_NEAREST)
@@ -140,7 +140,7 @@ function SavePoint:playerUse(player)
 						if type(v) == 'table' and v.spawn and m == require(v.spawn) then
 							return "require '"..v.spawn.."'"
 						end
-						
+
 						-- now for the ones we care about
 						if m == vec2 then return 'vec2' end
 						if m == vec4 then return 'vec4' end
@@ -160,13 +160,13 @@ function SavePoint:playerUse(player)
 				return tab..'\t'..line..',\n'
 			end):concat()..tab..'}'
 		end
-	
+
 		for _,obj in ipairs(game.objs) do obj:unlink() end
 
 		local saveDataSerialized = '{\n'
 			..'\tobjs={\n'
 			..game.objs:map(function(obj,index)
-					
+
 					local m = getmetatable(obj)
 					local _, spawnType = game.levelcfg.serializeTypes:find(nil, function(spawnType)
 						return m == require(spawnType.spawn)
@@ -179,7 +179,7 @@ function SavePoint:playerUse(player)
 
 					obj = setmetatable(table(obj),nil)
 					obj.spawn = spawnType and spawnType.spawn or "error('can\\'t find spawnType')"
-				
+
 					local tab = '\t\t'
 					local s = serialize(obj, tab)
 					return tab..s
@@ -194,7 +194,7 @@ function SavePoint:playerUse(player)
 			end):concat('\n')
 			..',\n'
 			..'}\n'
-		
+
 		for _,obj in ipairs(game.objs) do obj:link() end
 --[[
 TODO serialize threads
@@ -202,7 +202,7 @@ TODO serialize threads
 		who might have local references to objects ...
 		see how that can get messy?
 --]]
-	
+
 --]=]
 --[=[ serialize only player stats (and reset rooms)
 --]=]
@@ -221,7 +221,7 @@ local table = require 'ext.table'
 return ]]..saveDataSerialized
 		local save = assert(load(code))(arrayRef)
 		game:setSavePoint(save)
-		
+
 		print('...done')
 	end)
 end

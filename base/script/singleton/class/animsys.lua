@@ -17,7 +17,7 @@ function AnimationSystem:load(sprite)
 	if not sprite.seqs then sprite.seqs = {} end
 	self.sprites[sprite.name] = sprite
 	local newframes = {}
-	
+
 	-- create implicit frames from all files
 	for _,mod in ipairs(modio.search) do
 		local dirobj = path(mod..'/'..dir)
@@ -52,12 +52,12 @@ function AnimationSystem:load(sprite)
 			if not framefile then
 				error("unable to find file for sprite " .. dir .. srcframefile)
 			end
-		
+
 			-- add in any single-frame sequences corresponding with individual frames
 			if not sprite.seqs[framename] then
 				sprite.seqs[framename] = {framename}
 			end
-			
+
 			-- load the textures
 			local tex = texsys:load(framefile)
 			-- map the name=>file to name=>frame info, with frame info containing the name, file, texture
@@ -65,7 +65,7 @@ function AnimationSystem:load(sprite)
 			newframes[framename] = {name=framename, file=framefile, tex=tex}
 		end
 	end
-	
+
 	sprite.frames = newframes
 end
 
@@ -79,7 +79,7 @@ function AnimationSystem:getInfo(spriteName, seqName, startTime)
 		seq = sprite.seqs.stand
 		if not seq then return end
 	end
-	
+
 	local frameNumber = game.time - (startTime or 0)
 	if seq.freq then
 		frameNumber = frameNumber * seq.freq
@@ -105,11 +105,11 @@ end
 
 function AnimationSystem:getTex(spriteName, seqName, startTime)
 	local frame = self:getFrame(spriteName, seqName, startTime)
-	if not frame then 
+	if not frame then
 		error("failed to find frame named "..tolua{
 			spriteName = spriteName,
 			seqName = seqName,
-		}) 
+		})
 	end
 	return frame.tex
 end

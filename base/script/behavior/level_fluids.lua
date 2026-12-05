@@ -12,7 +12,7 @@ return function(parentClass)
 
 				-- reset fluids
 				tile.fluid = nil
-				
+
 				-- init particles
 				local fluidClass = tile.fluidClass
 				if fluidClass then
@@ -22,12 +22,12 @@ return function(parentClass)
 					fluidClass{pos={i + .125, j + .75}}
 					fluidClass{pos={i + .625, j + .75}}
 					--]]
-					
+
 					--[[ 2-lattice
 					fluidClass{pos={i + .25, j + .25}}
 					fluidClass{pos={i + .75, j + .75}}
 					--]]
-					
+
 					-- [[ 1-lattice
 					fluidClass{pos={i + .25 + (j%2) * .5, j + .5}}
 					--]]
@@ -38,7 +38,7 @@ return function(parentClass)
 
 	function FluidLevelTemplate:draw(...)
 		local R, bbox = ...
-		
+
 		-- TODO do this after testing view bbox and before drawing objects
 		for x=xmin,xmax do
 			local tilecol = self.tile[x]
@@ -52,17 +52,17 @@ return function(parentClass)
 				end
 			end
 		end
-		
+
 		FluidLevelTemplate.super.draw(self, ...)
 	end
 
 	function FluidLevelTemplate:update(...)
-	
+
 
 		for _,particle in ipairs(self.fluid) do
 			particle:update(dt)
 		end
-	
+
 		for i=#self.fluid,1,-1 do
 			local particle = self.fluid[i]
 			if particle.remove then
@@ -77,7 +77,7 @@ return function(parentClass)
 		self.fluid = table()	-- enumeration of all fluid particles
 	end
 
-	--[[ 
+	--[[
 
 	-- fluids affect fall speed
 	-- in base/script/obj/object.lua ...
@@ -88,12 +88,12 @@ return function(parentClass)
 		--self.vel[2] = self.vel[2] * .1
 	end
 
-	-- swimming control: 
+	-- swimming control:
 	-- in mario/script/obj/mario.lua ...
 	self.swimming = tile and tile.fluid and #tile.fluid > 0
 
 	-- block has fluids
-	-- in base/script/tile/water.lua:	
+	-- in base/script/tile/water.lua:
 	WaterTile.fluidClass = WaterParticle
 
 	--]]

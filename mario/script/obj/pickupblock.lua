@@ -25,7 +25,7 @@ PickUpBlock.bbox = box2(-.35, 0, .35, .7)
 
 function PickUpBlock:init(args, ...)
 	PickUpBlock.super.init(self, args, ...)
-	
+
 	self.dieTime = game.time + 8
 end
 
@@ -38,9 +38,9 @@ end
 
 function PickUpBlock:touch(other, side, ...)
 	if PickUpBlock.super.touch(self, other, side, ...) then return true end
-	
+
 	if not self.heldby then
-		if self.dir == 0 then 
+		if self.dir == 0 then
 			if Mario:isa(other) then
 				local dx = self.pos[1] - other.pos[1]
 				self:kick(other, dx)
@@ -54,7 +54,7 @@ function PickUpBlock:touch(other, side, ...)
 		else
 			if self.vel[1] ~= 0 then
 				if other.hitByShell then
-				
+
 					-- it's not really a shell...
 					local result
 					if other.hitByShell then
@@ -117,7 +117,7 @@ function PickUpBlock:update(...)
 					break
 				end
 			end
-			
+
 		elseif self.collidedRight and not self.touchEntRight then
 			local x = math.floor(self.pos[1] + self.bbox.max[1] + .5 - level.pos[1])
 			for y=math.floor(self.pos[2] + self.bbox.min[2] - level.pos[2]),math.floor(self.pos[2] + self.bbox.max[2] - level.pos[2]) do
@@ -129,7 +129,7 @@ function PickUpBlock:update(...)
 				end
 			end
 		end
-				
+
 		if didhit then
 			self:die()
 			return
@@ -142,7 +142,7 @@ function PickUpBlock:update(...)
 			self.seq = 'almostgone'
 		end
 	end
-	
+
 	PickUpBlock.super.update(self, ...)
 end
 

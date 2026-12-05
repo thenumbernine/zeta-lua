@@ -30,7 +30,7 @@ Geemer.deathSound = 'explode1'
 
 function Geemer:init(args)
 	Geemer.super.init(self, args)
-	
+
 	if self.hidden then
 		self.seq = 'hiding'
 	end
@@ -65,7 +65,7 @@ function Geemer:init(args)
 			if tile and tile.solid then break end
 		until y < 1
 		self.ymin = y - self.searchYPaddingDown
-		
+
 		y = math.floor(self.pos[2]) - 1
 		repeat
 			y = y + 1
@@ -80,29 +80,29 @@ end
 Geemer.states = {
 	searching = {
 		update = function(self)
-	
+
 			if self.jumpBaseVelX then
 				self.vel[1] = self.jumpBaseVelX
 			end
 
 			self.irritatedAt = nil
-			if self.onground or self.stuckPos then 
+			if self.onground or self.stuckPos then
 				for _,player in ipairs(game.players) do
 					local delta = player.pos - self.pos
 					local len = delta:length()
-					
-					-- if the player is within their range then attack 
+
+					-- if the player is within their range then attack
 					if math.abs(delta[1]) < self.attackDist
 					and player.pos[2] > self.ymin
 					and player.pos[2] < self.ymax
 					then
-						self.madAt = player 
+						self.madAt = player
 						break
 					elseif len < self.alertDist then
 						self.irritatedAt = player
 					end
 				end
-			
+
 				-- if something made us angry
 				if self.madAt
 				-- if we're looking for free space
@@ -110,7 +110,7 @@ Geemer.states = {
 				then
 					local delta = (self.madAt or self.avoiding).pos - self.pos
 					local len = delta:length()
-					
+
 					self:setState('waitingToJump', delta)
 				elseif self.irritatedAt then
 					-- shake and let him know you're irritated
@@ -129,9 +129,9 @@ Geemer.states = {
 		end,
 		update = function(self, dt)
 			if game.time < self.jumpingEndStateTime then return end
-			
-			self:calcVelForJump(self.madDelta)					
-		
+
+			self:calcVelForJump(self.madDelta)
+
 			-- if we're on a wall then don't jump into the wa
 			if (self.vel[1] > 0 and self.stuckSide == 'right')
 			or (self.vel[1] < 0 and self.stuckSide == 'left')
@@ -173,7 +173,7 @@ function Geemer:calcVelForJump(delta)
 end
 
 -- hmm... solid_no with geemers lets them pass through eachother
--- but thye collide when they hit hte player and the player can't get rid of them 
+-- but thye collide when they hit hte player and the player can't get rid of them
 -- solid_yes doesn't,
 -- but that mobs the player and the player gets stuck
 Geemer.solidFlags = Geemer.SOLID_YES	-- Geemer.SOLID_NO
@@ -229,7 +229,7 @@ end
 function Geemer:die(damage, attacker, inflicter, side)
 	-- spawn item drops, remove self, sound explosion
 	Geemer.super.die(self, damage, attacker, inflicter, side)
-	
+
 	-- piss off the geemers around you
 	for _,other in ipairs(game.objs) do
 		if Geemer:isa(other) then

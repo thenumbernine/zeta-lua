@@ -139,10 +139,7 @@ local function rgbAt(image, x, y)
 	local r = image.buffer[0 + image.channels * (x + image.width * y)]
 	local g = image.buffer[1 + image.channels * (x + image.width * y)]
 	local b = image.buffer[2 + image.channels * (x + image.width * y)]
-	return bit.bor(
-		r,
-		bit.lshift(g, 8),
-		bit.lshift(b, 16))
+	return r | (g << 8) | (b << 16)
 end
 
 --[[

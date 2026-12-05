@@ -13,7 +13,7 @@ BlasterShot.drawCenter = {.5, .5}
 
 function BlasterShot:init(...)
 	BlasterShot.super.init(self, ...)
-	
+
 	--self.angle = self.shooter.weapon.angle
 	--self.drawMirror = self.shooter.weapon.drawMirror
 	self.angle = math.deg(math.atan2(self.vel[2], self.vel[1]))
@@ -24,8 +24,8 @@ function BlasterShot:init(...)
 end
 
 BlasterShot.solidFlags = BlasterShot.SOLID_SHOT
-BlasterShot.touchFlags = bit.bor(BlasterShot.SOLID_WORLD, BlasterShot.SOLID_YES, BlasterShot.SOLID_NO)
-BlasterShot.blockFlags = bit.bor(BlasterShot.SOLID_WORLD, BlasterShot.SOLID_YES)
+BlasterShot.touchFlags = BlasterShot.SOLID_WORLD | BlasterShot.SOLID_YES | BlasterShot.SOLID_NO
+BlasterShot.blockFlags = BlasterShot.SOLID_WORLD | BlasterShot.SOLID_YES
 
 function BlasterShot:touchTile(tileType, side, plane, x, y)
 	if require 'zeta.script.tile.blasterbreak':isa(tileType) then

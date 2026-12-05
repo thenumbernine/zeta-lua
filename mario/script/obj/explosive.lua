@@ -17,12 +17,12 @@ end
 
 function Explosive:update(dt)
 	Explosive.super.update(self, dt)
-	
+
 	if self.detonateTime then
 		local oldTick  = math.floor(self.detonateTime)
 		self.detonateTime = self.detonateTime - dt
 		local newTick = math.floor(self.detonateTime)
-		
+
 		if oldTick ~= newTick and oldTick > 0 then
 			local gui = require 'base.script.singleton.gui'
 			-- show the 'oldTick'
@@ -41,7 +41,7 @@ function Explosive:update(dt)
 				gl.glEnable(gl.GL_TEXTURE_2D)
 			end
 		end
-	
+
 		if self.detonateTime < 0 then
 			if self.heldby then self.heldby:setHeld(nil, false) end
 			self.solidFlags = 0
@@ -54,7 +54,7 @@ function Explosive:update(dt)
 			self.canCarry = false
 			self.useGravity = false
 			self.vel[1], self.vel[2] = 0, 0
-			
+
 			-- ... and kill some things
 			local level = game.level
 			local blastRange = 3.5
@@ -68,7 +68,7 @@ function Explosive:update(dt)
 					local distSq = dx * dx + dy * dy
 					if distSq <= blastRange * blastRange then	-- circular radius
 						local tile = level:getTile(x,y)
-						if tile then						
+						if tile then
 							-- [[ hit tiles
 							if tile.onHit then tile:onHit(self, x, y) end
 							--]]
@@ -81,7 +81,7 @@ function Explosive:update(dt)
 				end
 			end
 			for _,obj in ipairs(game.objs) do
-				if obj ~= self 
+				if obj ~= self
 				and obj.solidFlags ~= 0
 				and obj.hitByBlast
 				then
@@ -97,12 +97,12 @@ function Explosive:update(dt)
 					end
 				end
 			end
-			
+
 			--[[ destroy tiles!
 			print'TODO smooth'
 			level:alignTileTemplates(xmin, ymin, xmax, ymax)
 			--]]
-			
+
 			-- don't run this twice!
 			self.detonateTime = nil
 		end
@@ -112,9 +112,9 @@ end
 function Explosive:hit()
 	-- if we have been hit then don't delay again
 	if self.detonateTime then return end
-	-- if we're an explosion then return 
+	-- if we're an explosion then return
 	if self.sprite == 'blast' then return end
-	
+
 	self.detonateTime = 3 + math.random() * .5 + .5
 	self.seq = 'detonate'
 end

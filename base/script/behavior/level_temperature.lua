@@ -346,7 +346,7 @@ void main() {
 				R:ortho(x1,y1,x2,y2,-100,100)
 				R:viewPos(0, 0)
 				--]]
-				
+
 				local temperatureTex = self.temperaturePingPong:prev()
 				temperatureTex:bind(0)
 
@@ -387,7 +387,7 @@ void main() {
 		local tempCurTex = self.temperaturePingPong:cur()
 		tempCurTex:bind(0)
 		self.gradientTex:bind(1)
-		
+
 		R:quad(
 			1,1,
 			self.size[1],self.size[2],

@@ -109,7 +109,7 @@ local App = ImGuiApp:subclass()
 App.width = winWidth or 768
 App.height = winHeight or 512
 App.title = 'Zeta Engine'
-App.sdlInitFlags = bit.bor(sdl.SDL_INIT_VIDEO, sdl.SDL_INIT_JOYSTICK)
+App.sdlInitFlags = sdl.SDL_INIT_VIDEO | sdl.SDL_INIT_JOYSTICK
 
 function App:initGL()
 	App.super.initGL(self)
@@ -348,7 +348,7 @@ function getEventName(event, a,b,c)
 		local s = table()
 		local ds = 'udlr'
 		for i=1,4 do
-			if 0 ~= bit.band(d,bit.lshift(1,i-1)) then
+			if 0 ~= d & (1 << (i - 1)) then
 				s:insert(ds:sub(i,i))
 			end
 		end
@@ -419,14 +419,14 @@ function App:event(event)
 			-- TODO make sure all hat value bits are cleared
 			-- or keep track of press/release
 			for i=0,3 do
-				local dirbit = bit.lshift(1,i)
-				local press = bit.band(dirbit, event[0].jhat.value) ~= 0
+				local dirbit = 1 << i
+				local press = dirbit & event[0].jhat.value ~= 0
 				processEvent(press, sdl.SDL_EVENT_JOYSTICK_HAT_MOTION, event[0].jhat.which, event[0].jhat.hat, dirbit)
 			end
 			--[[
 			if event[0].jhat.value == sdl.SDL_HAT_CENTERED then
 				for i=0,3 do
-					local dirbit = bit.lshift(1,i)
+					local dirbit = 1 << i
 					processEvent(false, sdl.SDL_EVENT_JOYSTICK_HAT_MOTION, event[0].jhat.which, event[0].jhat.hat, dirbit)
 				end
 			end
@@ -569,13 +569,13 @@ function App:update(...)
 end
 
 local function modalBegin(title, t, k)
-	return ig.luatableBegin(title, t, k, bit.bor(
-			ig.ImGuiWindowFlags_NoTitleBar,
-			ig.ImGuiWindowFlags_NoResize,
-			ig.ImGuiWindowFlags_NoCollapse,
-			ig.ImGuiWindowFlags_AlwaysAutoResize,
-			ig.ImGuiWindowFlags_Modal,
-		0))
+	return ig.luatableBegin(title, t, k,
+		ig.ImGuiWindowFlags_NoTitleBar
+		| ig.ImGuiWindowFlags_NoResize
+		| ig.ImGuiWindowFlags_NoCollapse
+		| ig.ImGuiWindowFlags_AlwaysAutoResize
+		| ig.ImGuiWindowFlags_Modal
+	)
 end
 
 

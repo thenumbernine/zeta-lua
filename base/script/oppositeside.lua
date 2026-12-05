@@ -4,4 +4,4 @@ local oppositeSide = {
 	left = 'right',
 	right = 'left',
 }
-return oppositeSide 
+return oppositeSide

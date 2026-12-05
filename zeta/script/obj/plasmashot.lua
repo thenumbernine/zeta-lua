@@ -15,7 +15,7 @@ PlasmaShot.drawCenter = {.5, .5}
 
 function PlasmaShot:init(...)
 	PlasmaShot.super.init(self, ...)
-	
+
 	self.shooter:hasKicked(self)
 	self.angle = self.shooter.weapon.angle
 	self.drawMirror = self.shooter.weapon.drawMirror
@@ -49,14 +49,14 @@ function PlasmaShot:touch(other, side)
 	if other.takeDamage then
 		self:blast()
 	end
-	if bit.band(other.solidFlags, other.SOLID_NO) ~= 0 then return end
+	if other.solidFlags & other.SOLID_NO ~= 0 then return end
 	return true
 end
 
 function PlasmaShot:blast()
 	self.vel[1] = 0
 	self.vel[2] = 0
-	
+
 	self.sprite = 'plasma-blast'
 	self.seqStartTime = game.time
 	self.pos[2] = self.pos[2] - .25

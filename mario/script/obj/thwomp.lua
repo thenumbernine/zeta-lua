@@ -19,13 +19,13 @@ Thwomp.raiseSpeed = 4	-- 2
 
 function Thwomp:init(args)
 	Thwomp.super.init(self, args)
-	
+
 	self.pos[1] = self.pos[1] + .5
 	self.pos[2] = self.pos[2] - 1
-	
+
 	local level = game.level
 	local x, y = math.floor(self.pos[1]), math.floor(self.pos[2])
-	
+
 	repeat
 		y = y - 1
 		local tile = level:getTile(x,y)
@@ -49,7 +49,7 @@ end
 
 function Thwomp:update(dt)
 	Thwomp.super.update(self, dt)
-	
+
 	if self.useGravity then	-- falling?
 		-- hit the ground?
 		if self.collidedDown then
@@ -67,7 +67,7 @@ function Thwomp:update(dt)
 			self.vel[2] = self.raiseSpeed
 		end
 	else						-- waiting ...
-		
+
 		self.seq = nil
 		for _,player in ipairs(game.players) do
 			if player.pos[2] >= self.ymin and player.pos[2] <= self.ymax then

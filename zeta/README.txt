@@ -9,9 +9,9 @@ TODO list
 next: add next cave section
 	and some more cave monsters
 
-- you can slide through doors sometimes.  maybe it's only if it's a keycard door and it starts open from you walking into the room. 
+- you can slide through doors sometimes.  maybe it's only if it's a keycard door and it starts open from you walking into the room.
 
-- editor: 
+- editor:
 	- separate 'object' into 'create object' and 'select object'
 	- click-and-drag on tile selection to form rectangles for brush + stamp size?
 	- show bbox box2 field around object and have manipulators
@@ -21,13 +21,13 @@ next: add next cave section
 
 monsters:
 	- add moar mining base monsters:
-		- evil robots 
-	- add moar cave monsters.  
+		- evil robots
+	- add moar cave monsters.
 		- close-range guy
-		- shooting monster 
+		- shooting monster
 
 LOW PRIORITY:
-- save files don't save threads 
+- save files don't save threads
 - separate lua env for level/init.lua and for sandboxes (so globals in level script code don't overwrite globals in the game)
 - if you hit 100 objects then you'll stop in midair
 - movement still needs pushing (making use of pushPriority) implementation ... maybe ...
@@ -38,10 +38,10 @@ buttons:
 
 	- B: jump
 	- Y: shoot
-	- A: use selected aux item.  
+	- A: use selected aux item.
 		- for weapons/armor: this equips it.
 		- for aux things like grappling hook, speed booster, jetpack, pick-up gloves, etc, this uses it.
-	- X: go to inventory, where arrows select and B uses the item.  
+	- X: go to inventory, where arrows select and B uses the item.
 		using items involves:
 			- one-time use items (reserve, powerup, etc)
 			- activating/deactivating items (powerup suits, high-jump, etc)
@@ -70,7 +70,7 @@ ammo:
 	- missiles
 
 weapons (not crafted):
-	* blaster 
+	* blaster
 		weight: light
 		damage type: projectile + electricity
 		ammo: plasma (slowly recharges, initial capacity 10 or 50 or so)
@@ -93,7 +93,7 @@ weapons (not crafted):
 	- Halo sword (heat + electricity)
 		ammo: ?
 	- heat ray (heat)
-		ammo: ? 
+		ammo: ?
 
 modifiers (not crafted):
 	- ammo capacity
@@ -133,21 +133,21 @@ inventory (not crafted):
 craft materials, found on their own:
 	emerald
 	ruby
-	sapphire	
+	sapphire
 	blaster frame
 	oil
 
 enemies:
-	
+
 		mining baes:
-	turret -> drop 5% grenade, 5% heart 
+	turret -> drop 5% grenade, 5% heart
 	shocking things - vertical and horizontal
-	sawblades from mario world ... or indiana jones 
-	sentry? 
+	sawblades from mario world ... or indiana jones
+	sentry?
 	rogue robots ... that look like you?
 
 		intro to caves:
-	green geemer -> 10% heart 
+	green geemer -> 10% heart
 	red geemer -> 10% heart
 	venus fly trap / hides in background
 	some sort of close-range guy who walks slowly

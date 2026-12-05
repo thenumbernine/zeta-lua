@@ -40,7 +40,7 @@ function PickaxeItem:onShoot(player)
 
 	-- check tiles above
 	if self:checkPickAt(player.pos[1], player.pos[2] + player.bbox.max[2] + 1, player) then return end
-	
+
 	-- in front
 	for y = math.floor(player.pos[2] + player.bbox.max[2]), math.floor(player.pos[2] + player.bbox.min[2] - 1), -1 do
 		if self:checkPickAt(player.pos[1] + dir, y, player) then break end

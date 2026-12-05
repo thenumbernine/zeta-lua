@@ -10,10 +10,10 @@ local VineTile = require 'mario.script.tile.vine'
 local vineTileType = game.levelcfg.tileTypes:find(nil, function(tileType)
 	return VineTile:isa(tileType)
 end)
-	
+
 function VineEgg:update(...)
 	local level = game.level
-	
+
 	if self.chomping then
 		self.touchFlags = 0
 		self.solidFlags = 0
@@ -24,7 +24,7 @@ function VineEgg:update(...)
 	end
 
 	VineEgg.super.update(self, ...)
-	
+
 	if self.chomping then
 		local x, y = self.pos[1] - level.pos[1], self.pos[2] - level.pos[2]
 		local tile = level:getTile(x, y)

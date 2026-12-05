@@ -4,7 +4,7 @@ from the top ...
 1) make a grid of empty rooms
 2) connect by doors ... all locked at first
 3) place some ammo of type A in our first room ... maybe 5 ammo ...
-4) this ammo opens doors around it ... 
+4) this ammo opens doors around it ...
 5) in each room are monsters ...
 	monsters die to produce ammo types as well
 
@@ -66,17 +66,17 @@ local positiveOffsetIndexForAxis = {1,2}
 local negativeOffsetIndexForAxis = {3,4}
 
 
-local function getGenMaxExtraDoors() 
+local function getGenMaxExtraDoors()
 	return 0
 end --math.random(25) end
-local function getGenNumRoomsInChain() 
+local function getGenNumRoomsInChain()
 	return 1
-	--return math.random(2,4) 
+	--return math.random(2,4)
 end -- math.random(10,20) end-- math.random(100,200) end
-local function getGenRoomSize() 
+local function getGenRoomSize()
 	return 1
-	--return math.random(1,3) 
-	--return math.ceil(math.random() * math.random() * 20) 
+	--return math.random(1,3)
+	--return math.ceil(math.random() * math.random() * 20)
 end
 local probToRemoveInterRoomWalls = 0
 
@@ -151,7 +151,7 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 	local doorType = extDoorType or vec3(0,0,0)
 	local lastOffsetIndex
 	local lastBlock = startBlock
-	
+
 	-- metric
 	local function f(a)
 		-- l1-dist from the last block
@@ -159,7 +159,7 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 		if lastBlock then
 			roomDist = l1Length(lastBlock.pos - a.src.pos)
 		end
-		
+
 		-- [0,1], 0 = matching last momentum dir, 1 = opposite dir
 		local angleDist = 0
 		if lastOffsetIndex then
@@ -176,19 +176,19 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 	end
 	-- comparator
 	local function cmp(a,b) return f(a) < f(b) end
-	
+
 	for roomIndex=1,numRooms do
 		-- TODO build the new room off of the last block, or at least weight it towards the last block?
-		
+
 		do	-- find a side from which to start a new room
-			
+
 			local emptyOptions = getEmptyNeighborOptions{lastRoom}
 			if #emptyOptions == 0 then
 				print("unable to find neighbor to spawn new room!")
 				break
 			end
 			emptyOptions = emptyOptions:shuffle():sort(cmp)
-			
+
 			local optionIndex = 1	--math.floor(math.random() * math.random() * #emptyOptions) + 1
 			local option = emptyOptions[optionIndex]
 			local srcBlock = option.src
@@ -197,33 +197,33 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 			local neighborOffsetIndex = option.offsetIndex
 			--lastOffsetIndex = option.offsetIndex
 			--lastOffsetIndex = math.random(4)
-			
+
 			srcBlock.wall[neighborOffsetIndex] = doorType
 			neighborBlock.wall[oppositeOffsetIndex[neighborOffsetIndex]] = doorType
 			-- only the first.  the rest are blue
 			doorType = vec3(0,0,0)
-			
+
 			local nextRoom = Room()
 			nextRoom:addBlock(neighborBlock)
 			lastRoom = nextRoom
 			chainRooms:insert(nextRoom)
 		end
-	
+
 		--local momentumWeight = (1 - math.random() * math.random()) * 10	-- 0 means fair, 1 means squared prob distribution favoring last pick
 		do -- build the room itself
 			local roomSize = getGenRoomSize()
 			print('new room roomSize',roomSize)
 			for i=1,roomSize-1 do
-				
+
 				local emptyOptions = getEmptyNeighborOptions{lastRoom}
 				if #emptyOptions == 0 then
 					print("unable to find neighbor to grow room!")
 					break
 				end
-				
+
 				-- sort so that those with offsetIndex matching lastOffsetIndex are first
 				emptyOptions = emptyOptions:shuffle():sort(cmp)
-				
+
 				-- bias towards zero
 				local optionIndex = 1
 				--local optionIndex = math.floor(math.pow(math.random(), 1+momentumWeight) * #emptyOptions) + 1
@@ -283,18 +283,18 @@ local function makeItemRoom(option, item, roomChain)
 	roomChain:insert(room)
 	room:addBlock(neighbor)
 	local src = option.src
-	
+
 	local offset = option.offsetIndex
 	local opposite = oppositeOffsetIndex[offset]
-	
-	assert(neighbor.wall[opposite] == 'solid') 
+
+	assert(neighbor.wall[opposite] == 'solid')
 	assert(src.wall[offset] == 'solid')
 	neighbor.wall[opposite] = vec3(0,0,0)
 	src.wall[offset] = vec3(0,0,0)
-	
+
 	room.noMonsters = true
 	item.pos = {
-		(neighbor.pos[1] + .5) * level.mapTileSize[1] + 1.5, 
+		(neighbor.pos[1] + .5) * level.mapTileSize[1] + 1.5,
 		(neighbor.pos[2] + .5) * level.mapTileSize[2] - 2,
 	}
 	spawnInfos:insert(item)
@@ -312,7 +312,7 @@ for i=2,#goals do
 		break
 	end
 	local srcRoom = emptyOptions:pickRandom().src.room
-	
+
 	local goal = goals[i-1]
 
 	local roomChainsAndLastBlocks = table()
@@ -325,7 +325,7 @@ for i=2,#goals do
 		-- draw out a new chain to a new item.  place it behind an old item's door (or a combination or any # of the last items ...)
 		local roomChain, chainLastBlock = buildRoomChain(srcRoom, lastBlock, getGenNumRoomsInChain(), goal.color)
 		-- but some are dead ends?
-	
+
 		roomChainsAndLastBlocks:insert{
 			roomChain = roomChain,
 			lastBlock = chainLastBlock,
@@ -335,7 +335,7 @@ for i=2,#goals do
 	-- now in all (all except the key chain?)
 	-- put monsters that spawn old keys
 
-	
+
 
 	local color = goals[i].color
 
@@ -346,7 +346,7 @@ for i=2,#goals do
 	for _,roomChainAndLastBlock in ipairs(roomChainsAndLastBlocks) do
 
 		-- for one chain in particular, make keys with colors of our next goal
-		if roomChainAndLastBlock == pickedChainAndLastBlock then	
+		if roomChainAndLastBlock == pickedChainAndLastBlock then
 			for i=1,5 do
 				spawnInfos:insert{
 					spawn = 'zeta.script.obj.keyshotitem',
@@ -387,7 +387,7 @@ for i=2,#goals do
 			}
 		end
 	end
-	
+
 
 	local roomChain = pickedChainAndLastBlock.roomChain
 	-- idk why i need 'lastBlock' anymore ...
@@ -411,7 +411,7 @@ for i=2,#goals do
 	end
 	--]]
 
-	--[[ 
+	--[[
 	spawnInfos:insert{
 		pos = {
 			(lastBlock.pos[1] + .5) * level.mapTileSize[1] + 1.5,
@@ -456,7 +456,7 @@ for _,room in ipairs(rooms) do
 end
 --]=]
 
--- [=[ 
+-- [=[
 print'filling in tiles...'
 for y=0,level.mapTileSize[2]*blocksHigh-1 do
 	for x=0,level.mapTileSize[1]*blocksWide-1 do
@@ -491,7 +491,7 @@ end
 print'carving out rooms...'
 for _,room in ipairs(rooms) do
 	for _,block in ipairs(room.blocks) do
-		
+
 		--[[ background noise
 		for y=0,level.mapTileSize[2]-1 do
 			for x=0,level.mapTileSize[1]-1 do
@@ -514,7 +514,7 @@ for _,room in ipairs(rooms) do
 			for x=0,level.mapTileSize[1]-1 do
 				local rx = x + level.mapTileSize[1] * block.pos[1]
 				local ry = y + level.mapTileSize[2] * block.pos[2]
-				
+
 				--[[
 				do
 					local scale = 2
@@ -525,15 +525,15 @@ for _,room in ipairs(rooms) do
 					r,g,b = r/m,g/m,b/m
 					colorImg(rx,ry,r,g,b)
 				end
-				--]]	
-				
+				--]]
+
 				local bv = vec2(x+.5,y+.5)
-				
+
 				-- [=[ simplex noise based
 				local lenNorm = 0
 				-- 1 for diamond, 2 for round, inf for square
 				local normPower = 10
-				
+
 				-- single-influences
 				for n=1,2 do
 					local ofspos = vec2()
@@ -575,20 +575,20 @@ for _,room in ipairs(rooms) do
 				if len < .9 then	-- non-wall region ...
 					level.tileMap[rx+level.size[1]*ry] = emptyTileType
 					level.fgTileMap[rx + level.size[1]*ry] = emptyFgTile
-					
+
 					if not block.wall[sideForName.up]
 					or not block.wall[sideForName.down]
 					then
 						-- TODO pick different up/down methods: slopes, right-angles, platforms
 						if true then	--block.wall[sideForName.left] and block.wall[sideForName.right] then
 							-- TODO slopes or right-angles or something
-							
+
 						else
 							-- platforms
 							level.tileMap[rx + level.size[1]*ry] = solidTileType
 							level.fgTileMap[rx + level.size[1]*ry] = solidFgTile
 							do	--if len < .7 then	-- platform valid
-								if y % 4 == 0 then	-- platform 
+								if y % 4 == 0 then	-- platform
 									local xymod = (x + y) % 8
 									if xymod >= 2 or x == level.mapTileSize[1]/2 then
 										level.tileMap[rx+level.size[1]*ry] = emptyTileType
@@ -601,7 +601,7 @@ for _,room in ipairs(rooms) do
 							end
 						end
 					end
-				end	
+				end
 				--]=]
 			end
 		end
@@ -609,9 +609,9 @@ for _,room in ipairs(rooms) do
 			local n = axisForOffsetIndex[index]
 			local n2 = 3-n
 			local doorType = block.wall[index]
-			if doorType ~= 'solid' 
+			if doorType ~= 'solid'
 			and doorType	-- simplex noise needs this
-			then	
+			then
 				local left = vec2(-offset[2], offset[1])
 				-- clear the whole column from center to edge
 				print('clearing whole column from center to edge at '..block.pos)
@@ -622,9 +622,9 @@ for _,room in ipairs(rooms) do
 						local x, y = level.mapTileSize[1] * block.pos[1] + pos[1], level.mapTileSize[2] * block.pos[2] + pos[2]
 						assert(x >= 0 and y >= 0 and x < level.size[1] and y < level.size[2],
 							'checking at '..x..','..y..' of size '..level.size..'...')
-						if i >= level.mapTileSize[n]/2 - 1 then	-- at the end of the column make our 
-							level.tileMap[x+level.size[1]*y] = emptyTileType 
-							level.fgTileMap[x+level.size[1]*y] = emptyFgTile 
+						if i >= level.mapTileSize[n]/2 - 1 then	-- at the end of the column make our
+							level.tileMap[x+level.size[1]*y] = emptyTileType
+							level.fgTileMap[x+level.size[1]*y] = emptyFgTile
 							--seamImg(x, y, 1,1,1)	-- make shootable blocks stand out, so give them a different seam color
 						else
 							level.tileMap[x+level.size[1]*y] = emptyTileType	-- up to then, clear the way
@@ -645,11 +645,11 @@ for _,room in ipairs(rooms) do
 				-- we should have it clear the whole column as empty
 				-- and then use clearColor for clearing the wall
 				local constraintClearTileType = goal.clearColor or emptyTileType
-				local constraintClearFgTile = goal.emptyFgTile or emptyFgTile			
-				--]=]	
+				local constraintClearFgTile = goal.emptyFgTile or emptyFgTile
+				--]=]
 				-- and while we're at it,  make sure the rest of the wall is solid
 				print('making sure wall is solid at '..block.pos)
-				-- somewherein here oob tiles are written 
+				-- somewherein here oob tiles are written
 				for i=level.mapTileSize[n]/2,level.mapTileSize[n]/2 do
 					for j=2,level.mapTileSize[n2]/2-1 do
 						local pos = vec2(level.mapTileSize[1]/2, level.mapTileSize[2]/2) + offset * i + left * j
@@ -658,7 +658,7 @@ for _,room in ipairs(rooms) do
 							local x = pos[1] + level.mapTileSize[1] * block.pos[1]
 							local y = pos[2] + level.mapTileSize[2] * block.pos[2]
 							do --if x >= 0 and y >= 0 and x < level.size[1] and y < level.size[2] then
-								assert(x >= 0 and y >= 0 and x < level.size[1] and y < level.size[1], 
+								assert(x >= 0 and y >= 0 and x < level.size[1] and y < level.size[1],
 									'solid check failed at '..x..','..y..' of '..level.size..'...')
 								level.tileMap[x+level.size[1]*y] = solidTileType
 								level.fgTileMap[x+level.size[1]*y] = solidFgTile
@@ -668,7 +668,7 @@ for _,room in ipairs(rooms) do
 				end
 				print'...done making sure wall is solid'
 				if goal
-				--and goal.door 
+				--and goal.door
 				then
 					print('adding goal door at '..block.pos)
 					local ofs = offset[n] == -1 and 0 or 1
@@ -678,16 +678,16 @@ for _,room in ipairs(rooms) do
 					if n == 1 then pos[2] = pos[2] - 2 end
 					spawnInfos:insert{
 						angle = n == 2 and 90 or nil,
-						spawn = 'zeta.script.obj.door', 
-						color = goal.color ~= vec3(0,0,0) 
-							and table(goal.color):append{1} 
+						spawn = 'zeta.script.obj.door',
+						color = goal.color ~= vec3(0,0,0)
+							and table(goal.color):append{1}
 							or nil,
 						pos = pos,
 					}
 				end
 			end
 		end
-	
+
 		if block.wall[sideForName.up] ~= 'solid'
 		or block.wall[sideForName.down] ~= 'solid'
 		then
@@ -771,7 +771,7 @@ local platformSpawns = table{
 	'zeta.script.obj.healthmaxitem',
 	'zeta.script.obj.attackbonus',
 	'zeta.script.obj.defensebonus',
-		
+
 	'zeta.script.obj.skillsaw',
 	'zeta.script.obj.grenadeitem',
 	'zeta.script.obj.grenademaxitem',
@@ -790,12 +790,12 @@ print'putting platforms under spawns...'
 for _,info in ipairs(spawnInfos) do
 	if platformSpawns[info.spawn] then
 		if not info.noFloorPlease then
-			for j=0,1 do	
+			for j=0,1 do
 				for i=1,5 do
 					local x = info.pos[1]-4.5+i
 					local y = info.pos[2]-2-j
 					level.tileMap[x + level.size[1]*y] = solidTileType
-					level.fgTileMap[x + level.size[1]*y] = solidFgTile 
+					level.fgTileMap[x + level.size[1]*y] = solidFgTile
 				end
 			end
 		end
@@ -868,7 +868,7 @@ local function pickTileSolidOnEdge(block)
 	return x,y
 end
 
--- add items 
+-- add items
 print'placing monsters and hidden items...'
 local hiddenItemsSoFar = table()
 for goalIndex,goal in ipairs(goals) do
@@ -919,7 +919,7 @@ for goalIndex,goal in ipairs(goals) do
 							end
 							-- TODO thwomp goes on the top
 							-- 'mario.script.obj.thwomp',
-				
+
 							if not x then
 								print('failed to find tile to place enemy')
 							else
@@ -979,7 +979,7 @@ for _,room in ipairs(rooms) do
 		editor.smoothDiagLevel = 2	--27'
 		editor.paintingTileType = false
 		editor.paintingFgTile = false
-		editor.paintingBgTile = true 
+		editor.paintingBgTile = true
 		editor.smoothBrush.paint(editor, cx, cy, math.max(level.mapTileSize:unpack())/2+1)
 	end
 end

@@ -64,7 +64,7 @@ Editor.paintBrush = {
 						level.fgTileMap[offset] = 0
 						level.fgTileMapOriginal[offset] = 0
 					else
-						level.fgTileMap[offset] = 
+						level.fgTileMap[offset] =
 							1
 							+ ((fgtx+((x-xmin)%self.brushStampWidth))%tilesWide)
 							+ tilesWide * (
@@ -88,11 +88,11 @@ Editor.paintBrush = {
 				end
 			end
 		end
-		
+
 		if self.smoothWhilePainting then
 			Editor.smoothBrush.paint(self, cx, cy, self.smoothBorder)
 		end
-	
+
 		-- if we changed the fgTileMap then update the texels of the overmap
 		if self.paintingTileType then
 			level:onUpdateTileMap(xmin,ymin,xmax,ymax)
@@ -114,7 +114,7 @@ Editor.fillBrush = {
 	paint = function(self, x, y)
 		local level = game.level
 		if x < 1 or y < 1 or x > level.size[1] or y > level.size[2] then return end
-		
+
 		-- only on click:
 		local mouse = gui.mouse
 		if not (mouse.leftDown and not mouse.lastLeftDown) then return end
@@ -136,13 +136,13 @@ Editor.fillBrush = {
 
 			local paintingAny = false
 			for _,info in ipairs(infos) do
-				paintingAny = paintingAny or info.mask 
+				paintingAny = paintingAny or info.mask
 			end
 			if not paintingAny then return end
-			
+
 			local different = false
 			for _,info in ipairs(infos) do
-				-- enable/disable this test to only check maps of fill for congruency 
+				-- enable/disable this test to only check maps of fill for congruency
 				do--if info.mask then
 					if info.value ~= info.srcValue then
 						different = true
@@ -151,21 +151,21 @@ Editor.fillBrush = {
 				end
 			end
 			if not different then return end
-			
+
 			local xmin, xmax = x, x
 			local ymin, ymax = y, y
-		
+
 			local iter = 0
 			while #check > 0 do
 				iter = iter + 1
 				if iter%100 == 0 then coroutine.yield() end
 				local pt = check:remove(1)
-				
+
 				xmin = math.min(xmin, pt[1])
 				xmax = math.max(xmax, pt[1])
 				ymin = math.min(ymin, pt[2])
 				ymax = math.max(ymax, pt[2])
-				
+
 				local offset = (pt[1]-1) + level.size[1] * (pt[2]-1)
 				for _,info in ipairs(infos) do
 					if info.mask then
@@ -185,7 +185,7 @@ Editor.fillBrush = {
 							local offset = (nbhd[1]-1) + level.size[1] * (nbhd[2]-1)
 							local same = true
 							for _,info in ipairs(infos) do
-								-- enable/disable this test to only check maps of fill for congruency 
+								-- enable/disable this test to only check maps of fill for congruency
 								do--if info.mask then
 									if info.srcValue ~= level[info.map][offset] then
 										same = false
@@ -200,7 +200,7 @@ Editor.fillBrush = {
 					end
 				end
 			end
-		
+
 			-- if we changed the fgTileMap then update the texels of the overmap
 			if infos[1].mask then
 				level:onUpdateTileMap(xmin,ymin,xmax,ymax)
@@ -225,13 +225,13 @@ do
 		local patch = modio:require 'script.patch'
 		local patchTilesWide = #patch.template[1]
 		local patchTilesHigh = #patch.template
-		
+
 		local level = game.level
 		local texpack = level.texpackTex
 		local tilesWide = texpack.width / level.tileSize
-		
+
 		if x < 1 or y < 1 or x > level.size[1] or y > level.size[2] then return end
-		
+
 		-- read the tile
 		local offset = x-1 + level.size[1] * (y-1)
 		local index = level[map][offset]
@@ -240,25 +240,25 @@ do
 			-- ... check if it exists at the 2d offset from the selected fg tile index (check 'patchObj.patch' above)
 			local tx = (index-1)%tilesWide
 			local ty = (index-tx-1)/tilesWide
-	
-			-- make sure this tile's texture is a part of a valid patch 
+
+			-- make sure this tile's texture is a part of a valid patch
 			local patchtx = tx - tx%patchTilesWide
 			local patchty = ty - ty%patchTilesHigh
 			local row = patch.locs[patchtx/patchTilesWide]
 			local valid = row and row[patchty/patchTilesHigh]
 			if not valid then return end
-			
+
 			local i = tx - patchtx
 			local j = ty - patchty
-			
+
 			local row = patch.template[j+1]
 			if row then
 				local name = row[i+1]
 				if name then
 					if name == '' then return end
-					return true	
+					return true
 				end
-			end	
+			end
 		end
 	end
 
@@ -292,11 +292,11 @@ do
 		name = 'Smooth',
 		-- names in the neighbor table of where the patch tiles are
 		paint = function(self, cx, cy, extraBorder)
-			
+
 			local patch = modio:require 'script.patch'
 			local patchTilesWide = #patch.template[1]
 			local patchTilesHigh = #patch.template
-			
+
 			extraBorder = extraBorder or 0
 			local level = game.level
 
@@ -332,7 +332,7 @@ do
 							-- get the current tile's associated patch
 							local seltx, selty
 							if not drawingTileType then
-								if x >= 1 and y >= 1 and x <= level.size[1] and y <= level.size[2] then 
+								if x >= 1 and y >= 1 and x <= level.size[1] and y <= level.size[2] then
 									local offset = x-1 + level.size[1] * (y-1)
 									local index = level[map][offset]
 									if index > 0 then
@@ -352,7 +352,7 @@ do
 										-- make sure all neighbors that should differ do differ
 										if neighbor.differOffsets then
 											for _,offset in ipairs(neighbor.differOffsets) do
-												-- if not 'alignPatchToAnything' then only go by same templates. otherwise - go by anything 
+												-- if not 'alignPatchToAnything' then only go by same templates. otherwise - go by anything
 												-- if drawing tile type then just check if it's empty.  TODO still only consider matching templates!
 												if drawingTileType and isTileTypeSmoothable(map,x+offset[1],y+offset[2])
 												or validNeighbor(self,map,x+offset[1], y+offset[2])
@@ -421,7 +421,7 @@ do
 					end
 				end
 			end
-		
+
 			-- if we changed the fgTileMap then update the texels of the overmap
 			if self.paintingTileType then
 				level:onUpdateTileMap(xmin,ymin,xmax,ymax)
@@ -472,17 +472,17 @@ function PickTileTypeWindow:update()
 	local editor = self.editor
 	if not self.opened then return end
 	ig.luatableBegin('Choose Tile Type...', self, 'opened')
-	
+
 	for i=0,#editor.tileOptions do
 		ig.igPushID_Str('PickTileTypeWindow:update '..i)
 		self:radioButton(self.index, i, function(i)
 			self.callback(i)
 			self.opened = false
 		end)
-		
+
 		-- it would be nice if wrapping controls was automatic
 		local tileOptionsWide = 5
-		if (i+1) % tileOptionsWide > 0 and i < #editor.tileOptions then 
+		if (i+1) % tileOptionsWide > 0 and i < #editor.tileOptions then
 			ig.igSameLine()
 		end
 		ig.igPopID()
@@ -557,7 +557,7 @@ function PickTileWindow:update()
 	end
 
 	ig.igEndChild()
-	
+
 	ig.igEnd()
 end
 
@@ -703,15 +703,15 @@ function TileExchangeWindow:init(editor)
 end
 
 function TileExchangeWindow:update()
-	
+
 	if not self.opened then return end
-	
+
 	local level = game.level
 	local editor = self.editor
-	
+
 	ig.igPushID_Str('Tile Exchange Window')
 	ig.luatableBegin('Tile Exchange', self, 'opened')
-	
+
 	ig.luatableTooltipCheckbox('Tile Type', editor, 'paintingTileType')
 	ig.igSameLine()
 	ig.luatableTooltipCheckbox('Fg Tile', editor, 'paintingFgTile')
@@ -732,19 +732,19 @@ function TileExchangeWindow:update()
 	editor.pickTileWindow:openButton('from', self.tileFrom, function(i)
 		self.tileFrom = i
 	end)
-	
+
 	ig.igPopID()
 	ig.igSameLine()
-	
+
 	ig.igPushID_Str('Tile To')
 	editor.pickTileWindow:openButton('to', self.tileTo, function(i)
 		self.tileTo = i
 	end)
 	ig.igPopID()
-	
+
 	ig.luatableSliderInt('width', self, 'widthPtr', 1, 64)
 	ig.luatableSliderInt('height', self, 'heightPtr', 1, 64)
-	
+
 	ig.luatableTooltipCheckbox('from->to', self, 'transferTilesFromToPtr')
 	ig.igSameLine()
 	ig.luatableTooltipCheckbox('to->from', self, 'transferTilesToFromPtr')
@@ -752,7 +752,7 @@ function TileExchangeWindow:update()
 	if self.tileFrom > 0
 	and self.tileTo > 0	-- TODO handle clear for 'move to' to support selective erases
 	and (self.transferTilesFromToPtr or self.transferTilesToFromPtr)
-	then 
+	then
 		local texpackImage = level.texpackImage
 		local width, height, channels, format = texpackImage.width, texpackImage.height, texpackImage.channels, texpackImage.format
 		local tilesWide = width / level.tileSize
@@ -776,7 +776,7 @@ function TileExchangeWindow:update()
 							local dx = u + level.tileSize * i
 							local dy = v + level.tileSize * j
 							local sx, sy = dx, dy
-							if self.transferTilesFromToPtr 
+							if self.transferTilesFromToPtr
 							and i >= moveFromXMin and i <= moveFromXMax
 							and j >= moveFromYMin and j <= moveFromYMax
 							then
@@ -790,7 +790,7 @@ function TileExchangeWindow:update()
 								sy = v + level.tileSize * (j - moveToYMin + moveFromYMin)
 							end
 							for k = 0,channels-1 do
-								newTexpackImage.buffer[k+channels*(dx+width*dy)] = 
+								newTexpackImage.buffer[k+channels*(dx+width*dy)] =
 									texpackImage.buffer[k+channels*(sx+width*sy)]
 							end
 						end
@@ -812,7 +812,7 @@ Exchange two tile ranges within the texpack.
 The map will retain its tile indexes, so
 textures will appear exchanged in the map as well.
 ]]
-		
+
 		if ig.igButton('Swap in Level') then
 			local maps = table()
 			if editor.paintingFgTile then maps:insert(level.fgTileMapOriginal) end
@@ -849,7 +849,7 @@ textures will appear exchanged in the map as well.
 			end
 			level:refreshTiles()
 		end
-		
+
 		ig.hoverTooltip'Exchange two tile ranges of indexes within the map.'
 	end
 
@@ -927,14 +927,14 @@ local editModeObjects = 3
 local editModeRooms = 4
 local editModeMove = 5	-- drag to make rect, then click-and-drag rect to move it around
 
-function Editor:init()	
+function Editor:init()
 	self.editMode = editModePaintTiles
-	
+
 	self.paintingTileType = true
 	self.paintingFgTile = true
 	self.paintingBgTile = true
 	self.paintingBackground = true
-	self.paintingObjects = true	-- only used by move tool 
+	self.paintingObjects = true	-- only used by move tool
 
 	-- paint & smooth brush options:
 	self.brushTileWidth = 1
@@ -960,7 +960,7 @@ function Editor:init()
 	self.showSpawnInfos = true
 	self.showObjects = true
 	self.showRooms = true
-	
+
 	self.noClipping = true
 	self.removeAllObjsPtr = false
 
@@ -985,7 +985,7 @@ local predefinedColors = table{
 }
 local function colorForType(index)
 	local color = colorForTypeTable[index]
-	if not color then 
+	if not color then
 		color = predefinedColors:remove(1) or vec3(math.random(), math.random(), math.random()):normalize()
 		color = {color[1], color[2], color[3], .7}
 		colorForTypeTable[index] = color
@@ -1013,13 +1013,13 @@ function Editor:setTileKeys()
 				local y = x * plane[1] + y * plane[2] + plane[3]
 				if y < 0 then return 255,255,255,255 end
 			elseif tileType.solid
-			and tileTypeIndex == 1 -- only do solid white for the default solid tile	
+			and tileTypeIndex == 1 -- only do solid white for the default solid tile
 			then
 				return 255,255,255,255
 			else
 				misc = true
 				local color = colorForType(tileTypeIndex)
-				return 
+				return
 					ffi.cast('unsigned char',color[1]*255),
 					ffi.cast('unsigned char',color[2]*255),
 					ffi.cast('unsigned char',color[3]*255),
@@ -1031,7 +1031,7 @@ function Editor:setTileKeys()
 		if not misc then
 			image = Image(image.width, image.height, image.channels, image.format, function(i,j)
 				if i > border-1 and j > border-1 and i < image.width-border-1 and j < image.height-border-1 then
-					if image.buffer[0+image.channels*(i+image.width*j)] > 0 
+					if image.buffer[0+image.channels*(i+image.width*j)] > 0
 					and image.buffer[0+image.channels*(i-1+image.width*j)] > 0
 					and image.buffer[0+image.channels*(i+1+image.width*j)] > 0
 					and image.buffer[0+image.channels*(i+image.width*(j-1))] > 0
@@ -1090,7 +1090,7 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 		if reservedKeys and reservedKeys[k] then
 			print("can't create key named "..k)
 		end
-		
+
 		assert(type(k) == 'string')	-- non-string keys allowed?
 		-- non-string values?
 		local prop = {
@@ -1098,8 +1098,8 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 			--kstr = ffi.new('char[?]', textBufferSize),
 			cantDelete = cantDelete,
 		}
-		
-		--ffi.copy(prop.kstr, k, math.min(#k+1, textBufferSize-1)) 
+
+		--ffi.copy(prop.kstr, k, math.min(#k+1, textBufferSize-1))
 		--infno.kstr[textBufferSize-1] = 0
 
 		if not fieldType then
@@ -1116,7 +1116,7 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 					fieldType = fieldTypeEnum.box2
 				end
 			-- fieldTypeEnum.tile is used for only specific fields
-			--  so auto-detect will be difficult 
+			--  so auto-detect will be difficult
 			-- for now it's predefined, based on k: fieldTypeEnum.tile
 			elseif type(v) == 'number' then
 				if k == 'tileIndex' then
@@ -1129,15 +1129,15 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 		assert(type(fieldType) == 'number')
 		assert(fieldType >= 0 and fieldType < #fieldTypeNames)
 		prop.fieldType = fieldType
-		
+
 		if fieldType == fieldTypeEnum.string then
 			prop.vptr = ffi.new('char[?]', textBufferSize)
 			local vs = tostring(v)
-			ffi.copy(prop.vptr, vs, math.min(#vs+1, textBufferSize-1)) 
+			ffi.copy(prop.vptr, vs, math.min(#vs+1, textBufferSize-1))
 			prop.vptr[textBufferSize-1] = 0
 		elseif fieldType == fieldTypeEnum.number then
 			prop.vptr = ffi.new('float[1]', v)
-		elseif fieldType == fieldTypeEnum.boolean then 
+		elseif fieldType == fieldTypeEnum.boolean then
 			prop.vptr = ffi.new('bool[1]', v)
 		elseif fieldType == fieldTypeEnum.vec2 then
 			prop.vptr = ffi.new('float[2]', v[1], v[2])
@@ -1149,19 +1149,19 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 			prop.vptr = ffi.new('int[1]', v)
 		end
 
-		return prop	
+		return prop
 	end
 
 	-- if we selected a new object
 	if self[selectedField] ~= self[selectedField..'Last'] then
 		self[editorPropsField] = table()
 		-- add any predefined properties
-		if createNew then createNew(createProp) end 
+		if createNew then createNew(createProp) end
 		-- and add the rest
 		for k,v in pairs(self[selectedField]) do
 			if not self[editorPropsField]:find(nil, function(prop)
 				return prop.k == k
-			end) 
+			end)
 			and not (reservedKeys and reservedKeys[k])
 			then
 				self[editorPropsField]:insert(createProp(k,v))
@@ -1169,13 +1169,13 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 		end
 		self[selectedField..'Last'] = self[selectedField]
 	end
-		
+
 	for i=#self[editorPropsField],1,-1 do
 		local prop = self[editorPropsField][i]
 		local propTitle = prop.k
-	
+
 		ig.igPushID_Str('prop #'..i)
-					
+
 		if prop.fieldType == fieldTypeEnum.string then
 			local done
 			prop.multiLineVisible = prop.multiLineVisible or false
@@ -1197,13 +1197,13 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 				-- save changes
 				self[selectedField][prop.k] = ffi.string(prop.vptr)
 				prop.multiLineVisible = false
-			end					
-		
+			end
+
 			ig.igSameLine()
 			ig.luatableTooltipCheckbox('...', prop, 'multiLineVisible')
 
 		elseif prop.fieldType == fieldTypeEnum.number then
-			ig.igInputFloat(propTitle, prop.vptr) 
+			ig.igInputFloat(propTitle, prop.vptr)
 			self[selectedField][prop.k] = prop.vptr[0]
 		elseif prop.fieldType == fieldTypeEnum.boolean then
 			ig.tooltipCheckbox(propTitle, prop.vptr)
@@ -1243,7 +1243,7 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 			ig.igSameLine()
 			ig.igText(prop.vptr[0]..' -- '..propTitle)
 		end
-		
+
 		if not prop.cantDelete then
 			ig.igSameLine()
 			if ig.igButton('X') then
@@ -1251,10 +1251,10 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 				self[selectedField][prop.k] = nil
 			end
 		end
-		
+
 		ig.igPopID()
 	end
-	
+
 	ig.igSeparator()
 
 	self.newFieldType = self.newFieldType or 1	-- 1-based
@@ -1275,7 +1275,7 @@ function Editor:editProperties(editorPropsField, selectedField, createNew, reser
 		end
 		--]]
 	end
-	
+
 	self.newFieldStr = self.newFieldStr or ''
 	if ig.luatableInputText('new field name', self, 'newFieldStr', ig.ImGuiInputTextFlags_EnterReturnsTrue)
 	then
@@ -1341,7 +1341,7 @@ function Editor:updateGUI()
 			end
 			ig.igEndMenu()
 		end
-		
+
 		if ig.igBeginMenu('Display') then
 			ig.luatableMenuItem('no clipping', nil, self, 'noClipping')
 			ig.luatableMenuItem('Show Tile Types', nil, self, 'showTileTypes')
@@ -1350,9 +1350,9 @@ function Editor:updateGUI()
 			ig.luatableMenuItem('Show Rooms', nil, self, 'showRooms')
 			ig.igEndMenu()
 		end
-	
+
 		if ig.igBeginMenu('Misc') then
-			
+
 			ig.luatableMenuItem('remove all objs', nil, self, 'removeAllObjsPtr')
 			if ig.igMenuItem('respawn all objs') then
 				for _,spawnInfo in ipairs(level.spawnInfos) do
@@ -1392,7 +1392,7 @@ function Editor:updateGUI()
 	ig.luatableTooltipRadioButton('Move', self, 'editMode', editModeMove)
 	ig.igSeparator()
 
-	if self.editMode == editModePaintTiles 
+	if self.editMode == editModePaintTiles
 	or self.editMode == editModeFillTiles
 	or self.editMode == editModeSmoothTiles
 	or self.editMode == editModeMove
@@ -1423,7 +1423,7 @@ function Editor:updateGUI()
 	or self.editMode == editModeFillTiles
 	or self.editMode == editModeSmoothTiles
 	then
-		
+
 		if self.paintingTileType
 		--and ig.igCollapsingHeader('Tile Type Options:',0)
 		then
@@ -1431,28 +1431,28 @@ function Editor:updateGUI()
 				self.selectedTileTypeIndex = i
 			end)
 		end
-		
+
 		if (self.paintingFgTile or self.paintingBgTile)
 		--and ig.igCollapsingHeader('Tile Texture:')
 		then
-			ig.igSameLine()	
+			ig.igSameLine()
 			ig.igBeginChild('fg and bg tiles', ig.ImVec2(100, 88))
 			for _,side in ipairs{'Fg', 'Bg'} do
 				if _ > 1 then ig.igSameLine() end
 				-- why do I have to explicitly specify this child's size?
 				ig.igBeginChild('side '..side, ig.ImVec2(40, 64))
-				
+
 				ig.igPushID_Str(side)
-				local lc = side:lower()	
+				local lc = side:lower()
 				self.pickTileWindow:openButton(side:lower()..' tile', self['selected'..side..'TileIndex'], function(i)
 					self['selected'..side..'TileIndex'] = i
 				end)
-				
+
 				if ig.igButton('Clear') then
 					self['selected'..side..'TileIndex'] = 0
 				end
 				ig.igPopID()
-			
+
 				ig.igEndChild()
 			end
 			if ig.igButton('Swap Fg & Bg') then
@@ -1460,8 +1460,8 @@ function Editor:updateGUI()
 					self.selectedBgTileIndex, self.selectedFgTileIndex
 			end
 			ig.igEndChild()
-		end		
-	
+		end
+
 		do --if ig.igCollapsingHeader('Brush Options:') then
 			-- TODO fill-smoothing?  hmm, sounds dangerously contradictive
 			if self.editMode == editModePaintTiles
@@ -1493,17 +1493,17 @@ function Editor:updateGUI()
 				end
 			end
 		end
-	
+
 		if self.paintingBackground
 		--and ig.igCollapsingHeader('Background Options:')
 		then
 			for i=0,#self.backgroundOptions do
 				ig.igPushID_Str('background '..i)
 				local background = self.backgroundOptions[i].background
-				
+
 				local tex = level.bgtexpackTex
 				local texIDPtr = ffi.cast('ImTextureID',tex and tex.id or 0)
-			
+
 				local bgx, bgy, bgw, bgh
 				if background.x and background.y and background.w and background.h then
 					bgx = background.x
@@ -1529,7 +1529,7 @@ function Editor:updateGUI()
 					self.selectedBackgroundIndex = i
 				end
 				ig.hoverTooltip(background.name)
-				
+
 				ig.igSameLine()
 				ig.igPushID_Str('radio')
 				ig.luatableRadioButton('', self, 'selectedBackgroundIndex', i)
@@ -1551,7 +1551,7 @@ function Editor:updateGUI()
 				ig.igPopID()
 			end
 		end
-	
+
 	elseif self.editMode == editModeObjects then
 		do --if ig.igCollapsingHeader('Object Type:', ig.ImGuiTreeNodeFlags_DefaultOpen) then
 			for i,spawnOption in ipairs(self.spawnOptions) do
@@ -1575,7 +1575,7 @@ function Editor:updateGUI()
 				-- it would be nice if wrapping controls was automatic
 				local tilesWide = 4
 				if i % tilesWide > 0 and i < #self.spawnOptions then
-					ig.igSameLine()	
+					ig.igSameLine()
 				end
 				ig.hoverTooltip(spawnType.spawn)
 				ig.igPopID()
@@ -1587,7 +1587,7 @@ function Editor:updateGUI()
 					'spawnInfoProps',	-- holds all the ig props of the current object
 					'selectedSpawnInfo',	-- specifies the current object
 					function(createProp)	-- call this when a new object is selected to create default props
-						-- put these first and in order	
+						-- put these first and in order
 						self.spawnInfoProps:insert(createProp('spawn', self.selectedSpawnInfo.spawn, nil, true))
 						self.spawnInfoProps:insert(createProp('pos', self.selectedSpawnInfo.pos, nil, true))
 					end,
@@ -1622,9 +1622,9 @@ function Editor:updateGUI()
 					level.roomMap[rx-1 + level.sizeInMapTiles[1]*(ry-1)] = roomIndex
 					roomIndex = roomIndex + 1
 				end
-			end	
+			end
 		end
- 
+
 		self.selectedRoom = level.roomProps[self.selectedRoomIndex]
 		if not self.selectedRoom then
 			self.selectedRoom = {}
@@ -1634,7 +1634,7 @@ function Editor:updateGUI()
 			'roomProps',
 			'selectedRoom')
 	end
-	
+
 	ig.igSpacing()
 	ig.igEnd()
 end
@@ -1691,7 +1691,7 @@ function Editor:update()
 			player.useGravity = true
 		end
 	end
-	
+
 	if not self.active then
 		game.viewSize = nil
 		return
@@ -1700,7 +1700,7 @@ function Editor:update()
 
 	self.isHandlingMouse = ig.igGetIO()[0].WantCaptureMouse
 	if self.isHandlingMouse then return end
-	
+
 	local level = game.level
 	local mouse = gui.mouse
 	if mouse.leftDown then
@@ -1736,7 +1736,7 @@ function Editor:update()
 					Editor.smoothBrush.paint(self, x, y)
 				end
 			end
-		elseif self.editMode == editModeObjects then	
+		elseif self.editMode == editModeObjects then
 			-- only on single click
 			do	--if mouse.leftDown and not mouse.lastLeftDown then
 				if self.shiftDown then
@@ -1796,9 +1796,9 @@ function Editor:update()
 				then
 					self.isMoving = true
 				else
-					
-					if self.moveToolStampPtr 
-					and self.moveBBox 
+
+					if self.moveToolStampPtr
+					and self.moveBBox
 					then
 						-- stamp everything from the upper-left of the move tool to the upper-left of the mouse cursor
 						-- TODO (a) transparent overlay (like brush stamps) and (b) center it instead of upper-left
@@ -1826,17 +1826,17 @@ function Editor:update()
 											and dsty <= level.size[2]
 											then
 												level[info.map][(dstx-1)+level.size[1]*(dsty-1)]
-													= level[info.map][(srcx-1)+level.size[1]*(srcy-1)] 
+													= level[info.map][(srcx-1)+level.size[1]*(srcy-1)]
 												level[info.map..'Original'][(dstx-1)+level.size[1]*(dsty-1)]
-													= level[info.map..'Original'][(srcx-1)+level.size[1]*(srcy-1)] 
-											
+													= level[info.map..'Original'][(srcx-1)+level.size[1]*(srcy-1)]
+
 											end
 										end
 									end
 								end
 							end
 						end
-						
+
 						-- if we changed the fgTileMap then update the texels of the overmap
 						if self.paintingTileType then
 							level:onUpdateTileMap(
@@ -1888,7 +1888,7 @@ function Editor:update()
 							y1,y2 = y2,y1
 							y3 = -y3
 						end
-						
+
 						for _,info in ipairs{
 							{map='tileMap', flag=self.paintingTileType},
 							{map='fgTileMap', flag=self.paintingFgTile},
@@ -1902,9 +1902,9 @@ function Editor:update()
 										and math.min(y0,y0+dy) >= 1 and math.max(y0,y0+dy) <= level.size[2]
 										then
 											level[info.map][x0+dx-1+level.size[1]*(y0+dy-1)]
-												= level[info.map][x0-1+level.size[1]*(y0-1)] 
+												= level[info.map][x0-1+level.size[1]*(y0-1)]
 											level[info.map..'Original'][x0+dx-1+level.size[1]*(y0+dy-1)]
-												= level[info.map..'Original'][x0-1+level.size[1]*(y0-1)] 
+												= level[info.map..'Original'][x0-1+level.size[1]*(y0-1)]
 										end
 									end
 								end
@@ -1955,7 +1955,7 @@ function Editor:update()
 									if spawnInfo == self.selectedSpawnInfo then
 										self.selectedSpawnInfo = nil
 									end
-								
+
 									local obj = spawnInfo.obj
 									if obj
 									and obj.pos[1]-.5 >= self.moveBBox.min[1]
@@ -1973,7 +1973,7 @@ function Editor:update()
 					self.movePressPos[2] = y
 					self.moveBBox= self.moveBBox + vec2(dx,dy)
 				else
-					self.moveBBox = box2()	
+					self.moveBBox = box2()
 					self.moveBBox.min[1] = math.min(x, self.movePressPos[1])
 					self.moveBBox.min[2] = math.min(y, self.movePressPos[2])
 					self.moveBBox.max[1] = math.max(x, self.movePressPos[1])
@@ -2012,7 +2012,7 @@ function Editor:draw(R, viewBBox)
 					tostring(roomIndex),
 					nil, nil,
 					1, 1, 1, .6)	-- color
-			
+
 			end
 		end
 		gl.glEnable(gl.GL_TEXTURE_2D)
@@ -2032,7 +2032,7 @@ function Editor:draw(R, viewBBox)
 						neighborRoomIndex = level.roomMap[nrx-1 + level.sizeInMapTiles[1] * (nry-1)]
 					end
 					if neighborRoomIndex ~= roomIndex then
-						local x, y, w, h 
+						local x, y, w, h
 						if side == 'up' then
 							x = (rx-1)*level.mapTileSize[1]+1
 							y = ry*level.mapTileSize[2]+1
@@ -2071,17 +2071,17 @@ function Editor:draw(R, viewBBox)
 	-- draw spawn infos in the level
 	if self.showSpawnInfos then
 		for _,spawnInfo in ipairs(level.spawnInfos) do
-			
+
 			local x,y = spawnInfo.pos:unpack()
 			local spawnClass = require(spawnInfo.spawn)
 			local sprite = spawnClass.sprite
 			local bbox = spawnClass.bbox or Object.bbox
-			
+
 			-- draw sprite
 			local tex = sprite and animsys:getTex(sprite, 'stand')
 			if tex then
 				tex:bind()
-				
+
 				local sx, sy = 1, 1
 				if tex then
 					sx = tex.width/level.tileSize
@@ -2090,9 +2090,9 @@ function Editor:draw(R, viewBBox)
 				if spawnClass.drawScale then
 					sx, sy = table.unpack(spawnClass.drawScale)
 				end
-				
+
 				R:quad(
-					x - sx*.5, 
+					x - sx*.5,
 					y,
 					sx,
 					sy,
@@ -2100,10 +2100,10 @@ function Editor:draw(R, viewBBox)
 					1,-1,
 					0,	-- angle
 					1,1,1,.4)
-				
-				tex:unbind()	
+
+				tex:unbind()
 			end
-			
+
 			-- draw bbox
 			gl.glBindTexture(gl.GL_TEXTURE_2D, 0)
 			gl.glPolygonMode(gl.GL_FRONT_AND_BACK, gl.GL_LINE)
@@ -2131,7 +2131,7 @@ function Editor:draw(R, viewBBox)
 					gl.glVertex2f(x,y)
 					gl.glVertex2f(x+v[1],y+v[2])
 					gl.glEnd()
-				
+
 					gui.font:drawUnpacked(v[1]-.5,v[2]+1,.5,-.5,k)
 				end
 			end
@@ -2172,7 +2172,7 @@ function Editor:draw(R, viewBBox)
 		math.floor(tileBBox.min[2]),
 		math.floor(tileBBox.max[1]),
 		math.floor(tileBBox.max[2]))
-	
+
 	local xmin = itileBBox.min[1]
 	local xmax = itileBBox.max[1]
 	local ymin = itileBBox.min[2]
@@ -2182,7 +2182,7 @@ function Editor:draw(R, viewBBox)
 	if xmax < 1 then return end
 	if ymin > game.level.size[2] then return end
 	if ymax < 1 then return end
-	
+
 	if xmin < 1 then xmin = 1 end
 	if xmax > game.level.size[1] then xmax = game.level.size[1] end
 	if ymin < 1 then ymin = 1 end
@@ -2261,7 +2261,7 @@ function Editor:draw(R, viewBBox)
 				xmin + .1, ymin + .1,
 				xmax - xmin + .8, ymax - ymin + .8,
 				0, 0, 1, 1, 0,
-				0, 1, 0, 1)	--color	
+				0, 1, 0, 1)	--color
 		end
 		gl.glLineWidth(1)
 		gl.glPolygonMode(gl.GL_FRONT_AND_BACK, gl.GL_FILL)
@@ -2281,7 +2281,7 @@ function Editor:draw(R, viewBBox)
 			self.moveBBox.max[1]-self.moveBBox.min[1]+1,
 			self.moveBBox.max[2]-self.moveBBox.min[2]+1,
 			0, 0, 1, 1, 0,
-			1, 0, 0, 1)	--color	
+			1, 0, 0, 1)	--color
 
 		gl.glLineWidth(1)
 		gl.glPolygonMode(gl.GL_FRONT_AND_BACK, gl.GL_FILL)
@@ -2292,7 +2292,7 @@ end
 function Editor:saveMap()
 	local level = game.level
 	local dir = modio.search[1]..'/maps/'..modio.levelcfg.path
-	
+
 	-- save tile files
 	for _,info in ipairs{
 		{src=level.tileMapOriginal, dst='tile.png', size=level.size},
@@ -2306,9 +2306,9 @@ function Editor:saveMap()
 		for j=0,h-1 do
 			for i=0,w-1 do
 				local color = info.src[i+w*(h-j-1)]
-				image.buffer[0+3*(i+w*j)] = bit.band(0xff, bit.rshift(color, 0))
-				image.buffer[1+3*(i+w*j)] = bit.band(0xff, bit.rshift(color, 8))
-				image.buffer[2+3*(i+w*j)] = bit.band(0xff, bit.rshift(color, 16))
+				image.buffer[0+3*(i+w*j)] = 0xff & color
+				image.buffer[1+3*(i+w*j)] = 0xff & (color >> 8)
+				image.buffer[2+3*(i+w*j)] = 0xff & (color >> 16)
 			end
 		end
 		local dest = dir..'/' .. info.dst
@@ -2342,7 +2342,7 @@ function Editor:saveBackgrounds()
 	if path(dest):exists() then
 		path(dir..'/~backgrounds.lua'):write(path(dest):read())
 	end
-	path(dest):write( 
+	path(dest):write(
 		'{\n'
 		..game.level.backgrounds:map(function(background)
 			local t = {}

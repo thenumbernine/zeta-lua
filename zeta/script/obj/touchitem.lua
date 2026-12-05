@@ -15,8 +15,8 @@ function TouchItem:touch(other)
 	if not require 'zeta.script.obj.hero':isa(other) then return true end
 	self:playSound('powerup')
 	self.remove = true
-	
-	-- same as BonusItem's callback.  
+
+	-- same as BonusItem's callback.
 	-- hopefully that won't be a problem.
 	-- I can't imagine an item being touch-to-get and pickup-to-get
 	-- maybe I should get rid of pickup items altogether

@@ -9,7 +9,7 @@ GrenadeLauncher.shotUpSpeed = 7
 GrenadeLauncher.shotSound = 'fire-grenade'
 GrenadeLauncher.rotCenter = {.25,.5}
 GrenadeLauncher.drawOffsetStanding = {.5, .25}
-GrenadeLauncher.shotClass = Grenade 
+GrenadeLauncher.shotClass = Grenade
 GrenadeLauncher.shotOffset = {.5, .5}
 GrenadeLauncher.ammo = 'Grenades'
 

@@ -9,9 +9,9 @@ for any that are in the patch, converts them to the correct patch tile, based on
 --]]
 local table = require 'ext.table'
 local neighbors = table{
-	{name='c8', differOffsets={{-1,-1},{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0}}}, -- center, with nothing around it 
+	{name='c8', differOffsets={{-1,-1},{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0}}}, -- center, with nothing around it
 	{name='c4', differOffsets={{1,1},{-1,1},{1,-1},{-1,-1}}}, -- center, with diagonals missing
-	
+
 	{name='u3', differOffsets={{-1,0},{0,1},{1,0}}}, -- upward, 3 sides empty
 	{name='d3', differOffsets={{-1,0},{0,-1},{1,0}}}, -- downward, 3 sides empty
 	{name='l3', differOffsets={{-1,0},{0,1},{0,-1}}}, -- leftward
@@ -38,17 +38,17 @@ local neighbors = table{
 	{name='ur-diag45', diag=1, differOffsets={{0,1},{1,0}}},															 -- upper right diagonal 45'
 	{name='dl-diag45', diag=1, differOffsets={{0,-1},{-1,0}}},  -- lower left diagonal 45'
 	{name='dr-diag45', diag=1, differOffsets={{0,-1},{1,0}}},						 -- lower right diagonal 45'
-	
+
 	{name='ui', differOffsets={{1,0}, {-1,0}, {0,-1}}},	 -- up, inverse
 	{name='di', differOffsets={{1,0}, {-1,0}, {0,1}}},   -- down, inverse
 	{name='li', differOffsets={{1,0}, {0,1}, {0,-1}}}, -- left, inverse
 	{name='ri', differOffsets={{-1,0}, {0,1}, {0,-1}}},	 -- right, inverse
-	
+
 	{name='ul', differOffsets={{0,1}, {-1,0}}},									 -- upper left
 	{name='ur', differOffsets={{0,1}, {1,0}}},									  -- upper right
 	{name='dl', differOffsets={{0,-1}, {-1,0}}},		 -- lower left
 	{name='dr', differOffsets={{0,-1}, {1,0}}},		  -- lower right
-	
+
 	{name='u0', differOffsets={{0,1}}, modCoord={{2,0}, {1,0}}},	-- up
 	{name='u1', differOffsets={{0,1}}, modCoord={{2,1}, {1,0}}},	-- up
 	{name='r0', differOffsets={{1,0}}, modCoord={{1,0}, {2,0}}},	-- right
@@ -57,7 +57,7 @@ local neighbors = table{
 	{name='l1', differOffsets={{-1,0}}, modCoord={{1,0}, {2,1}}},	-- left
 	{name='d0', differOffsets={{0,-1}}, modCoord={{2,0}, {1,0}}},	-- down
 	{name='d1', differOffsets={{0,-1}}, modCoord={{2,1}, {1,0}}},	-- down
-	
+
 	--[[ breaks fence
 	{name='l-notsolid', differOffsets={{-1,0}}, notsolid=true},	 -- left, not solid
 	{name='r-notsolid', differOffsets={{1,0}}, notsolid=true},	  -- right, not solid
@@ -65,7 +65,7 @@ local neighbors = table{
 
 	{name='ul3-diag27', diag=2, differOffsets={{1,2}, {0,2}, {-1,1}, {-2,1}}}, -- upper left diagonal 27' part 3
 	{name='ur3-diag27', diag=2, differOffsets={{-1,2}, {0,2}, {1,1}, {2,1}}},									   -- upper right diagonal 27' part 3
-	
+
 	{name='dl3-diag27', diag=2, differOffsets={{1,-2}, {0,-2}, {-1,-1}, {-2,-1}}}, -- lower left diagonal 27' part 3
 	{name='dr3-diag27', diag=2, differOffsets={{-1,-2}, {0,-2}, {1,-1}, {2,-1}}},									   -- upper right diagonal 27' part 3
 
@@ -78,7 +78,7 @@ local neighbors = table{
 	{name='uri', differOffsets={{1,1}}},													-- upper right inverse
 	{name='dli', differOffsets={{-1,-1}}},							   -- lower left inverse
 	{name='dri', differOffsets={{1,-1}}},								-- lower right inverse
-	
+
 	{name='c00', differOffsets={}, modCoord={{2,0},{2,0}}},
 	{name='c01', differOffsets={}, modCoord={{2,0},{2,1}}},
 	{name='c10', differOffsets={}, modCoord={{2,1},{2,0}}},

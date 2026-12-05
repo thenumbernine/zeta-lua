@@ -9,7 +9,7 @@ return function(parentClass)
 
 	-- default touch routine: player precedence
 	function KickableTemplate:touch(other, side)
-		-- kick ignore 
+		-- kick ignore
 		if other.holding == self then return true end
 		if other == self.kickedBy and self.kickHandicapTime >= game.time then
 			return true
@@ -18,7 +18,7 @@ return function(parentClass)
 			return KickableTemplate.super.touch(self, other, side)
 		end
 	end
-	
+
 	function KickableTemplate:hasBeenKicked(other)
 		self.kickedBy = other
 		self.kickHandicapTime = game.time + .5
@@ -31,7 +31,7 @@ return function(parentClass)
 		else
 			holderLookDir = 1
 		end
-		
+
 		--self.pos[1] = other.pos[1] + holderLookDir
 		local kickedTile = game.level:getTile(self.pos[1], self.pos[2])
 		if kickedTile and kickedTile.solid then
@@ -48,7 +48,7 @@ return function(parentClass)
 			self.vel[2] = self.vel[2] + 4
 			self.vel[1] = self.vel[1] + holderLookDir * 4
 		end
-		
+
 		self:hasBeenKicked(other)
 	end
 

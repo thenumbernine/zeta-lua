@@ -22,7 +22,7 @@ Mario.pushPriority = 1
 
 function Mario:init(args)
 	Mario.super.init(self, args)
-	
+
 	if args.color then
 		self.color = {table.unpack(args.color)}
 	end
@@ -33,7 +33,7 @@ function Mario:growBig()
 	self:playSound('mushroom')
 	self.sprite = 'big-mario'
 	self.big = true
-	
+
 	-- and force us to duck if we are too close to the ceiling
 	self.ducking = true
 	self:tryToStand()
@@ -65,29 +65,29 @@ function Mario:setHeld(other, kick)
 		end
 
 		self.holding.heldby = nil
-		
+
 		-- revert to class originals
 --		rawset(self.holding, 'solidFlags', self.holdingLastSolidFlags)
 --		rawset(self.holding, 'touchFlags', self.holdingLastTouchFlags)
 --		rawset(self.holding, 'blockFlags', self.holdingLastBlockFlags)
-		
+
 		self.holding = nil
 	end
-	
+
 	if other then
 		-- no grabbing the person who is grabbing you
 		if other.holding == self then return end
-		
+
 		if other.heldby then
 			if other.heldby == self then return end	-- we're already holding it?
 			other.heldby:setHeld(nil, false)	-- out of their hands!	... without the kick too
 		end
-	
+
 		if other.playerGrab then other:playerGrab(self) end
 		self.holding = other
 		self.holding.heldby = self
-	
-		-- clear collision flags 
+
+		-- clear collision flags
 		-- this assumes only classes set flags and not objects
 		-- TODO getters and setters for custom behavior per-object
 --		self.holdingLastSolidFlags = rawget(self.holding, 'solidFlags')
@@ -96,13 +96,13 @@ function Mario:setHeld(other, kick)
 --		self.holding.solidFlags = 0
 --		self.holding.touchFlags = 0
 --		self.holding.blockFlags = 0
-	
+
 	end
 end
 
 function Mario:updateHeldPosition()
 	self.holding.pos[2] = self.pos[2] + .125
-	
+
 	self.holding.drawMirror = self.drawMirror
 	local side
 	if self.climbing then
@@ -140,7 +140,7 @@ function Mario:touch(other, side)
 	then
 		self:setHeld(other)
 	end
-	
+
 	if other == self.holding then return true end	-- skip push collisions
 end
 
@@ -205,7 +205,7 @@ function Mario:update(dt)
 	local runVel = 6
 	-- climb vel
 	local climbVel = 4
-	
+
 	if self.climbing then
 		self.useGravity = false
 		self.ducking = false
@@ -213,7 +213,7 @@ function Mario:update(dt)
 	else
 		self.useGravity = true
 	end
-	
+
 
 	--[[ fly hack
 	if self.inputJump then
@@ -224,12 +224,12 @@ function Mario:update(dt)
 		self.useGravity = true
 	end
 	--]]
-	
+
 	if self.isClipping then return end
-	
-	-- duck to slide (TODO still need downhill sliding) 
+
+	-- duck to slide (TODO still need downhill sliding)
 	self.friction = self.ducking and .5 or nil
-	
+
 	-- reattach to world
 	Mario.super.update(self, dt)
 
@@ -254,16 +254,16 @@ function Mario:update(dt)
 
 	if self.holding and self.holding.remove then
 		self:setHeld(nil, false)
-	end	
-	
+	end
+
 	if self.item and self.item.update then self.item:update(self, dt) end
-	
+
 	-- if we pushed run1 or run2 ...
 	if (self.inputShoot and not self.inputShootLast)
 	or (self.inputShootAux and not self.inputShootAuxLast)
 	then
 		-- try to pick something up ...
-		
+
 		if not self.holding and self.collidedLeft and not self.touchEntLeft then
 			local x = self.pos[1] + self.bbox.min[1] - .5
 			for y=math.floor(self.pos[2] + self.bbox.min[2]),math.floor(self.pos[2] + self.bbox.max[2]) do
@@ -304,8 +304,8 @@ function Mario:update(dt)
 					if self.holding then break end
 				end
 			end
-		end	
-		
+		end
+
 		-- see if we have a powerup
 		if self.item and self.item.onShoot then
 			self.item:onShoot(self)
@@ -344,7 +344,7 @@ function Mario:update(dt)
 			self.climbing = nil		-- move off of it to fall off!
 		end
 	end
-		
+
 	if self.collidedUp then
 		self.inputJumpTime = nil
 		local y = math.floor(self.pos[2] + self.bbox.max[2] + .5)
@@ -357,7 +357,7 @@ function Mario:update(dt)
 		end
 	end
 
-	
+
 	--[[ check squish
 	do
 		local tile = level:getTile(self.pos[1], self.pos[2])
@@ -369,7 +369,7 @@ function Mario:update(dt)
 		end
 	end
 	--]]
-	
+
 	if self.holding then
 		self.holding.vel[1] = self.vel[1]
 		self.holding.vel[2] = self.vel[2]
@@ -380,13 +380,13 @@ function Mario:update(dt)
 			self:setHeld(nil)	-- legitimate kick
 		end
 	end
-	
-	
+
+
 	local jumpingOnSomething
 	do
 		local groundEnt = self.touchEntDown
 		if groundEnt then
---print'here'			
+--print'here'
 			if self.spinjumping then
 				if groundEnt.spinJumpDestroys then
 					self:playSound('spinjump-stomp')
@@ -420,14 +420,14 @@ function Mario:update(dt)
 			end
 		end
 	end
-	
+
 	if self.climbing then
 		self.vel[1] = self.inputLeftRight * climbVel
 		self.vel[2] = self.inputUpDown * climbVel
 	else
 		-- friction when on ground and when not walking ... or when looking up or down
-		if self.onground 
-		and (self.inputLeftRight == 0 or self.inputUpDown < 0 or self.ducking) 
+		if self.onground
+		and (self.inputLeftRight == 0 or self.inputUpDown < 0 or self.ducking)
 		then
 			self.inputMaxSpeedTime = nil
 			-- friction used to be here but I moved it to Object for everyone
@@ -443,7 +443,7 @@ function Mario:update(dt)
 					if self.inputMaxSpeedTime >= self.timeToMaxSpeed then
 						moveVel = self.maxRunVel
 					end
-						
+
 					if self.onground and (self.inputLeftRight > 0) ~= (self.vel[1] > 0) then
 						self.inputMaxSpeedTime = nil
 					end
@@ -457,18 +457,18 @@ function Mario:update(dt)
 					self.vel[1] = self.vel[1] + (self.friction + accel)
 					if self.vel[1] > moveVel then self.vel[1] = moveVel end
 				end
-				
+
 				self.drawMirror = self.inputLeftRight < 0
 			end
 		end
 	end
-	
+
 	-- if we just hit the ground then see if we're at max vel.  if not then reset the run meter
-	if self.onground 
-	and not self.ongroundLast 
+	if self.onground
+	and not self.ongroundLast
 	then
-		if self.spinjumping 
-		and self.big 
+		if self.spinjumping
+		and self.big
 		then
 			-- check ground collision tile for SpinTile block
 			-- if so then destroy it
@@ -500,7 +500,7 @@ function Mario:update(dt)
 		local tile = level:getTile(self.pos[1], self.pos[2])
 		self.swimming = tile and tile.canSwim
 	end
-		
+
 	--[[
 	standing: 4
 	walking: 4.5
@@ -511,18 +511,18 @@ function Mario:update(dt)
 		if self.swimming then
 			if (self.inputJump or self.inputJumpAux) and (self.inputSwimTime + self.swimDelay < game.time) then
 				self:playSound('swim')
-			
+
 				self.onground = false
 				self.climbing = nil
 				self.inputJumpTime = game.time
 				self.jumpVel = -15	-- counteract the jump yvel below
 				self.inputSwimTime = game.time
 			end
-		
+
 		elseif self.inputJump or (self.holding and self.inputJumpAux) then
 			if not self.inputJumpLast and not jumpingOnSomething and self.inputJumpTime < game.time then
 				self:playSound('jump')
-			
+
 				self.onground = false
 				self.climbing = nil
 				self.inputJumpTime = game.time
@@ -547,7 +547,7 @@ function Mario:update(dt)
 			end
 		end
 	end
-	
+
 	if self.onground and not jumpingOnSomething then
 		if self.inputUpDown < 0 then
 			if not self.ducking then
@@ -557,7 +557,7 @@ function Mario:update(dt)
 			self:tryToStand()
 		end
 	end
-	
+
 	-- test doors
 	if self.onground and self.inputUpDown > 0 and self.inputUpDownLast <= 0 and self.vel[1] == 0 then
 		for _,obj in ipairs(game.objs) do
@@ -651,10 +651,10 @@ function Mario:draw(R, viewBBox, holdOverride)
 	if self.touchEntDown then
 		vx = vx - self.touchEntDown.vel[1]
 	end
-	
+
 	if self.dead then
 		self.seq = 'die'
-		self.drawMirror = bit.band(math.floor(game.time * 8), 1) == 1
+		self.drawMirror = math.floor(game.time * 8) & 1 == 1
 	else
 		if self.climbing then
 			if self.vel[1] ~= 0 or self.vel[2] ~= 0 then
@@ -736,13 +736,13 @@ function Mario:draw(R, viewBBox, holdOverride)
 			end
 		end
 	end
-	
+
 	if self.holding and not holdOverride then
 		-- update position
 		self:updateHeldPosition()
 		self.holding:draw(R, viewBBox, true)
 	end
-	
+
 	Mario.super.draw(self, R, viewBBox, holdOverride)
 
 	if self.item then

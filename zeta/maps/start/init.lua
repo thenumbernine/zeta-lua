@@ -15,7 +15,7 @@ function toggleDefenses(args)
 	if not args then args = {} end
 	if type(args) == 'string' then args = {circuit=args} end
 	local circuit = args.circuit or 'Main'
-	
+
 	local value = args.value
 	if value == nil then
 		value = not session['defensesActive_'..circuit]

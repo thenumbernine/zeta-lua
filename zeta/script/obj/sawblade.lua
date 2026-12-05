@@ -58,10 +58,10 @@ function Sawblade:update(dt)
 
 	-- only keep spinning as much sa we have power to spin
 	self.t = self.t + self.power * dt
-	
-	self.angle = self.rotation * self.t 
+
+	self.angle = self.rotation * self.t
 	local f = math.sin(self.t * (2 * math.pi) / self.travelTime) * .5 + .5
-	
+
 	self.pos[1] = self.startPos[1] + self.travel[1] * f
 	self.pos[2] = self.startPos[2] + self.travel[2] * f
 

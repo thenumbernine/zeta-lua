@@ -6,4 +6,4 @@ local dirs = {
 	left = vec2(-1,0),
 	right = vec2(1,0),
 }
-return dirs 
+return dirs

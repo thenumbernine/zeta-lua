@@ -70,7 +70,7 @@ return {
 		dir='cells',
 		seqs={
 			stand={
-				'stand1', 'stand2', 'stand3', 'stand4', 'stand5', 'stand6', 'stand7', 
+				'stand1', 'stand2', 'stand3', 'stand4', 'stand5', 'stand6', 'stand7',
 				'stand8', 'stand7', 'stand6', 'stand5', 'stand4', 'stand3', 'stand2',
 				freq=16,
 			},
@@ -98,9 +98,9 @@ return {
 			stand={'stand1','stand2','stand3', freq=16},
 		},
 	},
-		
+
 		-- weapons
-	
+
 	{
 		name='missileblast',
 		dir='missileblast',
@@ -108,7 +108,7 @@ return {
 			stand={'stand1', 'stand2', 'stand3', 'stand4', 'stand5', 'stand6', freq=8},
 		},
 	},
-	
+
 	{name='plasma-rifle', dir='plasma-rifle'},
 	{name='plasma-shot', dir='plasma-shot'},
 	{

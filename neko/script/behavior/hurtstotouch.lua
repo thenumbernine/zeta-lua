@@ -7,7 +7,7 @@ there is a disadvantage with added recursion levels to class testing via class:i
 
 local function hurtsToTouchBehavior(parentClass)
 	local Neko = require 'neko.script.obj.neko'
-	
+
 	local HurtsToTouchTemplate = parentClass:subclass()
 
 	function HurtsToTouchTemplate:makesMeAngry(other)
@@ -18,7 +18,7 @@ local function hurtsToTouchBehavior(parentClass)
 	function HurtsToTouchTemplate:touch(other, side, ...)
 		local superTouch = HurtsToTouchTemplate.super.touch
 		if superTouch and superTouch(self, other, side, ...) then return true end
-		
+
 		if self:makesMeAngry(other) then
 			other:takeDamage(self.touchDamage, self, self, side)
 		end

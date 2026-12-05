@@ -10,12 +10,12 @@ BreakTile.name = 'breakblock'
 BreakTile.seq = 'stand'
 
 function BreakTile:onHit(other, x, y)
-	-- hit everything above this tile	
+	-- hit everything above this tile
 	game:hitAllOnTile(x, y+1, other)
 
 	-- TODO hit things within the tile
 
-	--if Mario:isa(other) and other.big then 
+	--if Mario:isa(other) and other.big then
 	local SpinParticle = require 'mario.script.obj.spinparticle'
 	SpinParticle.breakAt(x + .5, y)
 	game.level:makeEmpty(x,y)

@@ -38,7 +38,7 @@ function Weapon:getShotPosVel(player)
 		if (not player.onground or player.climbing) and player.inputLeftRight == 0 and player.inputUpDown < 0 then
 			dir[1] = 0
 		end
-	end	
+	end
 	dir = dir:normalize()
 	local vel = dir * self.shotSpeed
 	return pos, vel
@@ -54,7 +54,7 @@ end
 --Weapon.ammo = nil
 function Weapon:canShoot(player)
 	if player.inputShootLast and not self.rapidFire then return end
-	
+
 	if self.ammo then
 		local field = 'ammo'..self.ammo
 		if player[field] < 1 then return end
@@ -69,7 +69,7 @@ function Weapon:doShoot(player, pos, vel)
 	return self.shotClass{
 		shooter = player,
 		pos = pos,
-		vel = vel, 
+		vel = vel,
 	}
 end
 
@@ -114,13 +114,13 @@ function Weapon:doUpdateHeldPosition()
 			self.angle = self.angle * 2
 		end
 	end
-	
+
 	self.drawMirror = player.drawMirror
 	if self.drawMirror then self.angle = -self.angle end
 end
 function Weapon:updateHeldPosition(R, viewBBox)
 	self:doUpdateHeldPosition()
-	
+
 	local player = self.heldby
 	OverlayObject.drawItem(self, player, R, viewBBox)
 end

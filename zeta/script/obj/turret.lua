@@ -42,7 +42,7 @@ Turret.rotationSpeed = 90 	-- degrees per second
 function Turret:update(dt)
 	Turret.super.update(self, dt)
 	if self.health == 0 then return end
-	
+
 	local targetAngle
 	if not game.session['defensesActive_'..self.circuit] then
 		self.seq = 'idle'
@@ -52,8 +52,8 @@ function Turret:update(dt)
 	else
 		self.seq = nil
 		local level = game.level
-		
-		-- TODO - flag for 'detected by turrets' ? 
+
+		-- TODO - flag for 'detected by turrets' ?
 		local bestDist, bestObj, bestDelta
 		local Hero = require 'zeta.script.obj.hero'
 		--local Geemer = require 'zeta.script.obj.geemer'
@@ -66,7 +66,7 @@ function Turret:update(dt)
 				local delta = obj.pos - self.pos
 				if delta:length() < self.searchDist then
 					local blocked
-					
+
 					local dist = math.max(math.abs(delta[1]), math.abs(delta[2]))
 					for i=0,dist-1 do
 						local f = (i+.5)/dist
@@ -125,7 +125,7 @@ function Turret:shoot()
 	if self.nextShootTime >= game.time then return end
 	self.ammo = self.ammo - 1
 	if self.ammo <= 0 then
-		self.nextShootTime = game.time + self.ammoRefillDelay 
+		self.nextShootTime = game.time + self.ammoRefillDelay
 		self.ammo = nil	-- default
 	else
 		self.nextShootTime = game.time + self.shotDelay

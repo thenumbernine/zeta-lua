@@ -26,14 +26,14 @@ function MinigunItem:onShoot(shooter)
 			dx = 1
 		end
 	end
-	
+
 	local hit
 	local level = game.level
 	for i=1,20 do
 		local ix, iy = math.floor(x),math.floor(y)
 		local tile = level:getTile(ix,iy)
 		if not tile then break end
-		
+
 		-- (3) hurt anything we hit
 		-- (2) spawn spinparticles on hit
 		if tile.objs then
@@ -44,7 +44,7 @@ function MinigunItem:onShoot(shooter)
 				end
 			end
 		end
-		
+
 		if tile.solid then
 			hit = true
 			if tile.onSpinJump then
@@ -53,12 +53,12 @@ function MinigunItem:onShoot(shooter)
 				tile:onHit(self, ix, iy)
 			end
 		end
-		
+
 		if hit then
 			SpinParticle.breakAt(x + .5, y + .5)	-- ... in addition to the (possible) spinjump particles ...
 			break
 		end
-		
+
 		x,y = x + dx, y + dy
 	end
 end

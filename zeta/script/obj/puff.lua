@@ -18,12 +18,12 @@ function Puff:init(...)
 	self.liveTime = self.baseLiveTime
 end
 
-function Puff:update(dt, ...)	
+function Puff:update(dt, ...)
 	Puff.super.update(self, dt, ...)
 	self.liveTime = self.liveTime - dt
 	if self.liveTime < 0 then
-		self.liveTime = 0 
-		self.remove = true 
+		self.liveTime = 0
+		self.remove = true
 	end
 	self.color[4] = self.liveTime / self.baseLiveTime
 end

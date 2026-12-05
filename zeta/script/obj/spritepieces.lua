@@ -31,10 +31,10 @@ function SpritePieces:update(dt)
 	SpritePieces.super.update(self, dt)
 	-- freeze animation
 	if self.sprite then
-		self.seqStartTime = game.time - self.frameNumber / self.freq 
+		self.seqStartTime = game.time - self.frameNumber / self.freq
 	end
 	-- fade out
-	self.color[4] = self.color[4] - dt / self.lifetime 
+	self.color[4] = self.color[4] - dt / self.lifetime
 	if self.color[4] < 0 then self.remove = true end
 	if self.vel[1] ~= 0 or self.vel[2] ~= 0 then
 		self.angle = self.angle + self.rotation * dt
@@ -46,9 +46,9 @@ end
 
 -- I need to tweak uv coords ...
 -- no easy way to do that
--- so I'm copying the body of Object.draw 
+-- so I'm copying the body of Object.draw
 function SpritePieces:draw(R, viewBBox)
-	
+
 	local tex
 	if self.tex then
 		tex = self.tex
@@ -64,7 +64,7 @@ function SpritePieces:draw(R, viewBBox)
 	else
 		uBias, uScale = self.u0, self.u1 - self.u0
 	end
-	
+
 	local vBias, vScale
 	if self.drawFlipped then
 		vBias, vScale = self.v1, self.v0 - self.v1
@@ -120,7 +120,7 @@ function SpritePieces:draw(R, viewBBox)
 		vBias + vScale * v,
 		uScale * du,
 		vScale * dv,
-		--]]	
+		--]]
 		self.angle,
 		cr,cg,cb,ca,
 		self.shader,
@@ -161,8 +161,8 @@ function SpritePieces.makeFrom(args)
 				v0 = obj.v0 or 1,
 				u1 = obj.u1 or 1,
 				v1 = obj.v1 or 0,
-				u = u, 
-				v = v, 
+				u = u,
+				v = v,
 				du = du,
 				dv = dv,
 				vel = dir * baseVel
@@ -174,4 +174,4 @@ function SpritePieces.makeFrom(args)
 	end
 end
 
-return SpritePieces 
+return SpritePieces

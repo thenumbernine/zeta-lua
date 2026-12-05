@@ -1,8 +1,8 @@
-local GrapplingShot = (function() 
+local GrapplingShot = (function()
 	local class = require 'ext.class'
 	local box2 = require 'vec.box2'
-	local Object = require 'base.script.obj.object'	
-	
+	local Object = require 'base.script.obj.object'
+
 	local GrapplingShot = class(Object)
 	GrapplingShot.bbox = box2(-.4, -.4, .4, .4)
 	GrapplingShot.sprite = 'blaster-shot'	-- for now ...
@@ -32,7 +32,7 @@ local GrapplingShot = (function()
 		self.solidFlags = 0
 		self.touchFlags = 0
 		self.blockFlags = 0
-		self.vel[1] = 0 
+		self.vel[1] = 0
 		self.vel[2] = 0
 		self.hookOffset = self.pos - (other and other.pos or {0,0})
 		self.hookLength = (self.pos - self.shooter.pos):length()
@@ -42,15 +42,15 @@ local GrapplingShot = (function()
 	GrapplingShot.changeHookLengthSpeed = 5		-- blocks per second that the length changes by
 	function GrapplingShot:update(dt)
 		GrapplingShot.super.update(self, dt)
-		
+
 		local player = self.shooter
-		
+
 		if self.isHooked then
 			self.pos[1] = self.hookOffset[1] + (self.hookedObj and self.hookedObj.pos[1] or 0)
 			self.pos[2] = self.hookOffset[2] + (self.hookedObj and self.hookedObj.pos[2] or 0)
 			self.vel[1] = 0
 			self.vel[2] = 0
-		
+
 			-- and pull the player
 			local delta = self.pos - player.pos
 			local deltaLen = delta:length()
@@ -58,7 +58,7 @@ local GrapplingShot = (function()
 			local s = (deltaLen - self.hookLength) * GrapplingShot.Ks * dt
 			player.vel[1] = player.vel[1] + delta[1] * s
 			player.vel[2] = player.vel[2] + delta[2] * s
-		
+
 			self.hookLength = self.hookLength - self.changeHookLengthSpeed * dt * player.inputUpDown
 		end
 
@@ -68,7 +68,7 @@ local GrapplingShot = (function()
 		then
 			player.hook = nil
 		end
-	
+
 		if player.hook ~= self then
 			self.remove = true
 		end

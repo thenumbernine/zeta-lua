@@ -26,7 +26,7 @@ function PlayerItem:drawItem(player, R, viewBBox)
 		self.pos[1] = player.pos[1] + self.drawOffset[1]
 	end
 	self.pos[2] = player.pos[2] + self.drawOffset[2]
-	
+
 	Object.draw(self, R, viewBBox)
 end
 

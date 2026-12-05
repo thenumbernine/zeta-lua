@@ -17,7 +17,7 @@ function Player:init(...)
 	-- only needed for games that use the mouse ... hmm ...
 	self.mouseScreenPos = vec2()
 	self.mousePos = vec2()
-	
+
 	Player.super.init(self, ...)
 end
 

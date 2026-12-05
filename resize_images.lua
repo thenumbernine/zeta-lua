@@ -1,5 +1,5 @@
 #!/usr/bin/env luajit
--- dragonbones adds transparent padding, 
+-- dragonbones adds transparent padding,
 -- and if I output it to a smaller res, messes with it
 -- so I'll resize it here
 local table = require 'ext.table'
@@ -25,18 +25,18 @@ path'resized':mkdir()
 
 for _,file in ipairs(files) do
 	local image = Image(dir..'/'..file)
-	assert(image.channels == 4)	
-	
+	assert(image.channels == 4)
+
 -- [[ trim whitespace
-	local b = box2{min={math.huge,math.huge},max={-math.huge,-math.huge}} 
+	local b = box2{min={math.huge,math.huge},max={-math.huge,-math.huge}}
 	for y=0,image.height-1 do
 		for x=0,image.width-1 do
 			local alpha = image.buffer[3+4*(x+image.width*y)]
 			if alpha > 127 then
-				if x < b.min[1] then b.min[1] = x end 
-				if x > b.max[1] then b.max[1] = x end 
-				if y < b.min[2] then b.min[2] = y end 
-				if y > b.max[2] then b.max[2] = y end 
+				if x < b.min[1] then b.min[1] = x end
+				if x > b.max[1] then b.max[1] = x end
+				if y < b.min[2] then b.min[2] = y end
+				if y > b.max[2] then b.max[2] = y end
 			end
 		end
 	end
@@ -61,6 +61,6 @@ print('canvas square')
 	image = image:copy{x=w/2-targetSize/2, y=h/2-targetSize/2, width=targetSize, height=targetSize}
 --]]
 
-print('saving')	
+print('saving')
 	image:save('resized/'..file)
 end

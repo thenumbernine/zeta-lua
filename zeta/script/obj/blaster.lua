@@ -10,13 +10,13 @@ Blaster.shotClass = BlasterShot
 Blaster.shotSound = 'shoot'
 Blaster.shotOffset = vec2(0, .45)
 
---[[ if you want the blaster to use cells 
+--[[ if you want the blaster to use cells
 function Blaster:canShoot(player)
 	local game = require 'base.script.singleton.game'
 	if not Blaster.super.canShoot(self, player) then return end
 	if player.ammoCells < 1 then return end
 	player.ammoCells = player.ammoCells - 1
-	player.nextRechargeCellsTime = game.time + .5 
+	player.nextRechargeCellsTime = game.time + .5
 	return true
 end
 --]]

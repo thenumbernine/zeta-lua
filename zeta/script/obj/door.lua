@@ -43,7 +43,7 @@ function Door:init(...)
 		then
 			self:setState'open'
 		end
-	
+
 		-- how about if the player is touching us at first?
 		if require 'zeta.script.obj.hero':isa(obj)
 		and math.abs(obj.pos[1] - self.startPos[1]) <= 2
@@ -81,7 +81,7 @@ function Door:touch(other, side)
 		end
 	end
 
-	if not canOpen then 
+	if not canOpen then
 		--[[
 		other.pos[1] = other.lastpos[1]
 		other.vel[1] = 0
@@ -158,7 +158,7 @@ function Door:draw(R, viewBBox)
 	self.color = color
 
 	if self.color then
-		local tex = animsys:getTex('keycard', 'stand') 
+		local tex = animsys:getTex('keycard', 'stand')
 		tex:bind()
 		local cr,cg,cb,ca = table.unpack(self.color)
 		if self.angle == 90 then
@@ -168,7 +168,7 @@ function Door:draw(R, viewBBox)
 				0,1,
 				1,-1,
 				0,
-				cr,cg,cb,ca)	
+				cr,cg,cb,ca)
 		else
 			R:quad(
 				self.pos[1]-.25, self.pos[2]+1,

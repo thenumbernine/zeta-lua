@@ -31,7 +31,7 @@ end
 function Item:playerGrab(player, side)
 	-- if the player is going to be holding it then unlink it from the room system
 	-- or else it'll be erased from the inventory as soon as the player changes rooms
-	-- TODO tell the spawn object not to spawn it anymore 
+	-- TODO tell the spawn object not to spawn it anymore
 	if self.spawnInfo then
 		local spawnInfoIndex = game.level.spawnInfos:find(self.spawnInfo)
 		assert(spawnInfoIndex, "failed to find item spawnInfo in level")
@@ -41,7 +41,7 @@ function Item:playerGrab(player, side)
 		end
 		self.spawnInfo = nil
 	end
-	
+
 	-- add item to player
 	do
 		local found = false
@@ -56,7 +56,7 @@ function Item:playerGrab(player, side)
 			player.items:insert(table{self})
 		end
 	end
-	
+
 	if self.isWeapon then
 		player.weapon = self
 	end

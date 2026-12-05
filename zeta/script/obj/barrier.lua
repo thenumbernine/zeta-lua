@@ -21,10 +21,10 @@ end
 
 Barrier.solidFlags = 0
 Barrier.touchFlags = Barrier.SOLID_YES -- for player
-					+ Barrier.SOLID_NO -- for geemer
-					+ Barrier.SOLID_GRENADE -- for grenades
-					+ Barrier.SOLID_SHOT
-Barrier.blockFlags = 0 
+					| Barrier.SOLID_NO -- for geemer
+					| Barrier.SOLID_GRENADE -- for grenades
+					| Barrier.SOLID_SHOT
+Barrier.blockFlags = 0
 Barrier.touchPriority = 9	-- above shots, below hero
 function Barrier:touch(other, side)
 	if self.shockEndTime > game.time then
@@ -34,7 +34,7 @@ function Barrier:touch(other, side)
 		-- stop grenades immediately.  stops missiles as well.
 		if other.blast then other:blast() end
 	end
-	
+
 	return true
 end
 
@@ -51,13 +51,13 @@ function Barrier:update(dt)
 	if self.shockEndTime > game.time then
 		-- if we're turning on then play a electricity sound
 		if self.sprite == false
-		and math.random(5) == 1 
+		and math.random(5) == 1
 		then
 			self:playSound'electricity'
 		end
-		
+
 		self.sprite = 'barrier' -- class default
-		self.touchFlags = self.SOLID_YES + self.SOLID_NO + self.SOLID_GRENADE + self.SOLID_SHOT 
+		self.touchFlags = self.SOLID_YES + self.SOLID_NO + self.SOLID_GRENADE + self.SOLID_SHOT
 	else
 		self.sprite = false	-- tell Object:draw not to draw anything
 		self.touchFlags = self.SOLID_YES + self.SOLID_NO

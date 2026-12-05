@@ -103,7 +103,7 @@ function DynamicGrid:CanBePlaced(desiredNode, desiredRectSize, outRequiredNodes,
 		end
 
 		foundHeight = foundHeight + self:GetRowHeight(trialY)
-		
+
 		while foundWidth < desiredRectSize.x do
 			if trialX >= #self.columns then
 				return false
@@ -119,8 +119,8 @@ function DynamicGrid:CanBePlaced(desiredNode, desiredRectSize, outRequiredNodes,
 		trialY = trialY + 1
 	end
 
-	if trialX - desiredNode.x <= 0 
-	or trialY - desiredNode.y <= 0 
+	if trialX - desiredNode.x <= 0
+	or trialY - desiredNode.y <= 0
 	then
 		return false
 	end
@@ -151,13 +151,13 @@ function PackRectsGridSplitter(rects, width, height, gridSize)
 	end)
 
 	local grid = DynamicGrid(width, height, gridSize)
-	
+
 	for _,rect in ipairs(rects) do
 		local done = false
 		local yPos = 0
 		for y = 0,#grid.rows-1 do
 			if done then break end
-			
+
 			local xPos = 0
 			for x = 0,#grid.columns-1 do
 				if done then break end

@@ -18,8 +18,8 @@ end
 
 function Tick:draw()
 	gui.font:drawUnpacked(
-		self.pos[1], self.pos[2]+2, 
-		1, -1, 
+		self.pos[1], self.pos[2]+2,
+		1, -1,
 		self.text)
 end
 

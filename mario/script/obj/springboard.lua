@@ -10,7 +10,7 @@ TODO:
 local Springboard = behaviors(require 'base.script.obj.object',
 	require 'mario.script.behavior.kickable')
 Springboard.sprite = 'springboard'
--- SOLID_NO means things fall through it, 
+-- SOLID_NO means things fall through it,
 -- including the player when the player goes to jump on it ...
 -- but SOLID_YES means it blocks things, including other shells and springboards, etc
 --Springboard.solidFlags = Springboard.SOLID_NO
@@ -24,13 +24,13 @@ and a similar callback to execute upon player spinjump-and-hold
 -- ]]
 function Springboard:playerBounce(other)
 	if other == self.kickedBy and self.kickHandicapTime >= game.time then return end
-	
+
 	if other.inputJump then
 		other.vel[2] = 60
 	else
 		other.vel[2] = 20
 	end
-	
+
 	self:playSound('springboard')
 	return false	-- don't "bounce" -- no sfx, no reassigning the y-vel
 end

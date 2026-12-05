@@ -26,7 +26,7 @@ end
 
 function PlasmaRifle:canShoot(player)
 	if not PlasmaRifle.super.canShoot(self, player) then return end
-	player.nextRechargeCellsTime = game.time + .5 
+	player.nextRechargeCellsTime = game.time + .5
 	return true
 end
 

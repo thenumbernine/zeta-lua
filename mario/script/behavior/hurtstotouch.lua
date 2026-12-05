@@ -1,7 +1,7 @@
 local class = require 'ext.class'
 local function hurtsToTouchBehavior(parentClass)
 	local HurtsToTouchTemplate = class(parentClass)
---[[	
+--[[
 	local Mario = require 'mario.script.obj.mario'
 	function HurtsToTouchTemplate:makesMeAngry(other)
 		return Mario:isa(other)
@@ -10,7 +10,7 @@ local function hurtsToTouchBehavior(parentClass)
 	function HurtsToTouchTemplate:touch(other, ...)
 		local superTouch = HurtsToTouchTemplate.super.touch
 		if superTouch and superTouch(self, other, side, ...) then return true end
-		
+
 		if self:makesMeAngry(other)
 		and other.hit
 		then
@@ -18,7 +18,7 @@ local function hurtsToTouchBehavior(parentClass)
 		end
 	end
 --]]
-	return HurtsToTouchTemplate 
+	return HurtsToTouchTemplate
 end
 
 return hurtsToTouchBehavior

@@ -15,7 +15,7 @@ Flag.sprite = 'exitball'
 
 function Flag:init(...)
 	Flag.super.init(self, ...)
-	
+
 	self.resetPos = vec2(self.pos[1], self.pos[2])
 
 	-- TODO callback to gametype
@@ -24,20 +24,20 @@ end
 
 function Flag:update(dt)
 	Flag.super.update(self, dt)
-	
+
 	-- TODO put this in the game type
 	if self.heldby and not self.gameHasEnded then
-		
+
 		-- TODO callback to gametype
 		local heldtime = 60
 		if self.heldtimes[self.heldby] then
 			heldtime = self.heldtimes[self.heldby]
 		end
-		
+
 		heldtime = math.max(heldtime - dt, 0)
 		if heldtime == 0 then
 			-- this player won!
-			-- TODO show it in the client view as an overlay 
+			-- TODO show it in the client view as an overlay
 			local winner = self.heldby
 			for _,obj in ipairs(game.objs) do
 				if Mario:isa(obj) then
@@ -60,15 +60,15 @@ function Flag:update(dt)
 				end
 			end
 			self.remove = true
-			
+
 			setTimeout(10, game.reset, game)
 		end
-		
+
 		self.heldtimes[self.heldby] = heldtime
-		
+
 		self.lastHeldTime = game.time
 	else
-		-- after 30 seconds of not being held ... reset position (just in case)	
+		-- after 30 seconds of not being held ... reset position (just in case)
 		if self.lastHeldTime
 		and game.time - self.lastHeldTime > 30
 		then
@@ -81,7 +81,7 @@ end
 
 function Flag:draw(R, viewBBox, holdOverride)
 	Flag.super.draw(self, R, viewBBox, holdOverride)
-	
+
 	if self.heldby then
 		-- only render the timer once
 		if not holdOverride then return end
@@ -93,9 +93,9 @@ function Flag:draw(R, viewBBox, holdOverride)
 			local sec = heldtime % 60
 			heldtime = (heldtime - sec) / 60
 			local min = heldtime
-			
+
 			local timestr = ('%.1d:%.2d:%.2d'):format(min, sec, frac)
-			
+
 			local gui = require 'base.script.singleton.gui'
 			gui.font:drawUnpacked(self.heldby.pos[1]-1.5, self.heldby.pos[2]+3, 1, -1, timestr)
 			-- gui hasn't been R-integrated yet ...

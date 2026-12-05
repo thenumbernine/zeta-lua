@@ -32,7 +32,7 @@ function Skillsaw:canShoot(player)
 	end
 
 	if not Skillsaw.super.canShoot(self, player) then return end
-if USES_CELLS then	
+if USES_CELLS then
 	if player.ammoCells < 5 then return end
 	player.ammoCells = player.ammoCells - 5
 end
@@ -42,7 +42,7 @@ end
 	self.nextAttackTime = game.time + self.powerDuration + self.rechargeDelay
 if USES_CELLS then
 	player.nextRechargeCellsTime = self.nextAttackTime
-end	
+end
 	return true
 end
 
@@ -93,7 +93,7 @@ function Skillsaw:doUpdateHeldPosition()
 		self.drawOffset = self.drawOffsetLookingUp
 	end
 	local dt = game.deltaTime
-	
+
 	if self.attackEndTime
 	and game.time < self.attackEndTime
 	and player.inputShoot
@@ -108,10 +108,10 @@ function Skillsaw:doUpdateHeldPosition()
 			player.attackEndTime = game.time - 1
 			player.nextAttackTime = game.time + self.rechargeDuration
 		end
-		--]]	
+		--]]
 		self.power = math.max(0, self.power - dt / self.powerChangeRate)
 	end
-		
+
 	self.t = self.t + self.power * dt
 	self.angle = self.rotation * self.t
 end

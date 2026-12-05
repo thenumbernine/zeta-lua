@@ -30,9 +30,9 @@ function Missile:update(dt)
 end
 
 Missile.solidFlags = Missile.SOLID_GRENADE
-Missile.touchFlags = Missile.SOLID_WORLD 
-					+ Missile.SOLID_YES 
-					+ Missile.SOLID_NO 
+Missile.touchFlags = Missile.SOLID_WORLD
+					+ Missile.SOLID_YES
+					+ Missile.SOLID_NO
 					+ Missile.SOLID_GRENADE
 Missile.blockFlags = Missile.SOLID_WORLD
 
@@ -51,7 +51,7 @@ function Missile:touch(other, side)
 	end
 	-- if it blocks us then cause an explosion
 	-- TODO determine block before touch, and allow touch to modify it?
-	if bit.band(other.solidFlags, self.blockFlags) == 0 then
+	if other.solidFlags & self.blockFlags == 0 then
 		return true
 	end
 	self:blast(other)
@@ -59,8 +59,8 @@ end
 
 function Missile:blast(alreadyHit)
 	if self.remove then return end
-	
-	-- splash damage 
+
+	-- splash damage
 	-- TODO ignore objects just hit by damage?
 	for _,other in ipairs(game.objs) do
 		if other.takeDamage and other ~= alreadyHit then

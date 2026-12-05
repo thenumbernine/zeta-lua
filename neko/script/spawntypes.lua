@@ -1,7 +1,7 @@
 return {
 	spawn = {
 		{spawn='neko.script.obj.npc'},
-		-- enemies	
+		-- enemies
 		{spawn='neko.script.obj.rabbit'},
 		{spawn='neko.script.obj.mushroom'},
 		-- powerups

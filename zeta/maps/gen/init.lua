@@ -1,6 +1,6 @@
 --[[
 instructions:
-copy this zeta/maps/gen/ 
+copy this zeta/maps/gen/
 to zeta/maps/gen####/ for some number ####
 
 if we're loading from a save point then return
@@ -144,7 +144,7 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 	local doorType = extDoorType or vec3(0,0,0)
 	local lastOffsetIndex
 	local lastBlock = startBlock
-	
+
 	-- metric
 	local function f(a)
 		-- l1-dist from the last block
@@ -152,7 +152,7 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 		if lastBlock then
 			roomDist = l1Length(lastBlock.pos - a.src.pos)
 		end
-		
+
 		-- [0,1], 0 = matching last momentum dir, 1 = opposite dir
 		local angleDist = 0
 		if lastOffsetIndex then
@@ -169,19 +169,19 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 	end
 	-- comparator
 	local function cmp(a,b) return f(a) < f(b) end
-	
+
 	for roomIndex=1,numRooms do
 		-- TODO build the new room off of the last block, or at least weight it towards the last block?
-		
+
 		do	-- find a side from which to start a new room
-			
+
 			local emptyOptions = getEmptyNeighborOptions{lastRoom}
 			if #emptyOptions == 0 then
 				print("unable to find neighbor to spawn new room!")
 				break
 			end
 			emptyOptions = emptyOptions:shuffle():sort(cmp)
-			
+
 			local optionIndex = 1	--math.floor(math.random() * math.random() * #emptyOptions) + 1
 			local option = emptyOptions[optionIndex]
 			local srcBlock = option.src
@@ -189,33 +189,33 @@ local function buildRoomChain(startRoom, startBlock, numRooms, extDoorType)
 			local neighborOffsetIndex = option.offsetIndex
 			--lastOffsetIndex = option.offsetIndex
 			--lastOffsetIndex = math.random(4)
-			
+
 			srcBlock.wall[neighborOffsetIndex] = doorType
 			neighborBlock.wall[oppositeOffsetIndex[neighborOffsetIndex]] = doorType
 			-- only the first.  the rest are blue
 			doorType = vec3(0,0,0)
-			
+
 			local nextRoom = Room()
 			nextRoom:addBlock(neighborBlock)
 			lastRoom = nextRoom
 			chainRooms:insert(nextRoom)
 		end
-	
+
 		--local momentumWeight = (1 - math.random() * math.random()) * 10	-- 0 means fair, 1 means squared prob distribution favoring last pick
 		do -- build the room itself
 			local roomSize = getGenRoomSize()
 			print('new room roomSize',roomSize)
 			for i=1,roomSize do
-				
+
 				local emptyOptions = getEmptyNeighborOptions{lastRoom}
 				if #emptyOptions == 0 then
 					print("unable to find neighbor to grow room!")
 					break
 				end
-				
+
 				-- sort so that those with offsetIndex matching lastOffsetIndex are first
 				emptyOptions = emptyOptions:shuffle():sort(cmp)
-				
+
 				-- bias towards zero
 				local optionIndex = 1
 				--local optionIndex = math.floor(math.pow(math.random(), 1+momentumWeight) * #emptyOptions) + 1
@@ -241,7 +241,7 @@ game.session.defensesActive_Main = true
 local goals = {
 	{
 		color = vec3(0,0,0),
-		
+
 		-- I think I need enemies per-room
 		-- and then sets of enemies for each room to pick from per-chain
 		enemies = {
@@ -254,7 +254,7 @@ local goals = {
 		hiddenItems = {
 			{spawn='zeta.script.obj.healthitem', duration=1e+9},
 			{spawn='zeta.script.obj.healthmaxitem'},
-				
+
 			{spawn='zeta.script.obj.attackbonus'},
 			{spawn='zeta.script.obj.defensebonus'},
 		},
@@ -271,7 +271,7 @@ local goals = {
 			--'mario.script.obj.ballnchain',
 			--'mario.script.obj.thwomp',
 			--'mario.script.obj.thwimp',
-			
+
 			'zeta.script.obj.sawblade',
 			'zeta.script.obj.turret',
 			'zeta.script.obj.geemer',	-- rename to 'jumper' ?
@@ -349,9 +349,9 @@ for i=2,#goals do
 		break
 	end
 	local srcRoom = emptyOptions:pickRandom().src.room
-	
+
 	local goal = goals[i-1]
-	
+
 	-- draw out a new chain to a new item.  place it behind an old item's door (or a combination or any # of the last items ...)
 	local roomChain
 	roomChain, lastBlock = buildRoomChain(srcRoom, lastBlock, getGenNumRoomsInChain(), goal.color)
@@ -365,15 +365,15 @@ for i=2,#goals do
 		roomChain:insert(room)
 		room:addBlock(neighbor)
 		local src = option.src
-		
+
 		local offset = option.offsetIndex
 		local opposite = oppositeOffsetIndex[offset]
-		
+
 		assert(neighbor.wall[opposite] == 'solid')
 		assert(src.wall[offset] == 'solid')
 		neighbor.wall[opposite] = vec3(0,0,0)
 		src.wall[offset] = vec3(0,0,0)
-		
+
 		room.noMonsters = true
 		item.pos = {
 			(neighbor.pos[1] + .5) * level.mapTileSize[1] + 1.5,
@@ -469,7 +469,7 @@ end
 print'carving out rooms...'
 for _,room in ipairs(rooms) do
 	for _,block in ipairs(room.blocks) do
-		
+
 		--[[ background noise
 		for y=0,level.mapTileSize[2]-1 do
 			for x=0,level.mapTileSize[1]-1 do
@@ -492,7 +492,7 @@ for _,room in ipairs(rooms) do
 			for x=0,level.mapTileSize[1]-1 do
 				local rx = x + level.mapTileSize[1] * block.pos[1]
 				local ry = y + level.mapTileSize[2] * block.pos[2]
-				
+
 				--[[
 				do
 					local scale = 2
@@ -504,14 +504,14 @@ for _,room in ipairs(rooms) do
 					colorImg(rx,ry,r,g,b)
 				end
 				--]]
-				
+
 				local bv = vec2(x,y)
-				
+
 				-- [=[ simplex noise based
 				local lenNorm = 0
 				-- 1 for diamond, 2 for round, inf for square
 				local normPower = 10
-				
+
 				-- single-influences
 				for n=1,2 do
 					local ofspos = vec2()
@@ -551,14 +551,14 @@ for _,room in ipairs(rooms) do
 				if len < .9 then	-- non-wall region ...
 					level.tileMap[rx+level.size[1]*ry] = emptyTileType
 					level.fgTileMap[rx + level.size[1]*ry] = emptyFgTile
-					
+
 					if not block.wall[sideForName.up]
 					or not block.wall[sideForName.down]
 					then
 						-- TODO pick different up/down methods: slopes, right-angles, platforms
 						if true then	--block.wall[sideForName.left] and block.wall[sideForName.right] then
 							-- TODO slopes or right-angles or something
-							
+
 						else
 							-- platforms
 							level.tileMap[rx + level.size[1]*ry] = solidTileType
@@ -659,7 +659,7 @@ for _,room in ipairs(rooms) do
 				end
 			end
 		end
-	
+
 		if block.wall[sideForName.up] ~= 'solid'
 		or block.wall[sideForName.down] ~= 'solid'
 		then
@@ -718,7 +718,7 @@ local platformSpawns = table{
 	'zeta.script.obj.healthmaxitem',
 	'zeta.script.obj.attackbonus',
 	'zeta.script.obj.defensebonus',
-		
+
 	'zeta.script.obj.skillsaw',
 	'zeta.script.obj.grenadeitem',
 	'zeta.script.obj.grenademaxitem',
@@ -863,7 +863,7 @@ for goalIndex,goal in ipairs(goals) do
 							end
 							-- TODO thwomp goes on the top
 							-- 'mario.script.obj.thwomp',
-				
+
 							if not x then
 								print('failed to find tile to place enemy')
 							else

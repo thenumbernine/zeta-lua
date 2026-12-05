@@ -20,7 +20,7 @@ PSwitch.sprite = 'p-switch'
 -- how long until the switch resets
 PSwitch.resetDuration = 1
 
--- how long it takes one block to propagate to a neighbor 
+-- how long it takes one block to propagate to a neighbor
 PSwitch.floodStepDuration = .1
 
 -- only works with matching colors
@@ -50,7 +50,7 @@ end
 
 function PSwitch:update(dt)
 	PSwitch.super.update(self, dt)
-	
+
 	if self.resetTime and self.resetTime < game.time then
 		if self.removable then
 			self.remove = true
@@ -66,14 +66,14 @@ local PushBlock = class(Object)
 PushBlock.pushPriority = 2	--pushes mario
 PushBlock.useGravity = false
 PushBlock.sprite = 'exclaimblock'	-- make sure shader and color match too!
-PushBlock.solidFlags = PushBlock.SOLID_WORLD 
+PushBlock.solidFlags = PushBlock.SOLID_WORLD
 PushBlock.touchFlags = 0
 PushBlock.blockFlags = 0
 PushBlock.bbox = box2(-.52, .52, -.02, 1.02)
 
 function PushBlock:update(dt)
 	PushBlock.super.update(self, dt)
-	
+
 	local f = (game.time - self.startTime) / self.duration
 	if f < 0 then f = 0 end
 	if f > 1 then f = 1 end
@@ -125,34 +125,34 @@ function PSwitch:floodFill(cx,cy)
 	for _,thisTile in ipairs(thisTiles) do
 		allTiles[tostring(thisTile)] = true
 	end
-	
+
 	local pushblocks = table()
 	local pushblockIndex
 
 
 	repeat
-	
+
 		-- reset the counter here
 		pushblockIndex = 0
-	
+
 		local nextTiles = table()
 		for _,thisTile in ipairs(thisTiles) do
-		
+
 			local found = flipTile(table.unpack(thisTile))
-			
+
 			if found then
 				for _,dir in pairs(dirs) do
 					local nextTile = thisTile + dir
 					if not allTiles[tostring(nextTile)]
 					and findTile(table.unpack(nextTile)) then
-					
+
 						allTiles[tostring(nextTile)] = true
 						nextTiles:insert(nextTile)
-						
+
 
 						local pushObjSrcPos = vec2(thisTile[1] + .5, thisTile[2])
 						local pushObjDestPos = vec2(nextTile[1] + .5, nextTile[2])
-						
+
 						pushblockIndex = pushblockIndex + 1
 
 						local pushblock
@@ -176,15 +176,15 @@ function PSwitch:floodFill(cx,cy)
 				end
 			end
 		end
-		
+
 		-- here any blocks we didn't use, remove
 		for i=pushblockIndex+1,#pushblocks do
 			pushblocks[i].remove = true	-- TODO fadeout or something
 			pushblocks[i] = nil
 		end
-		
+
 		thisTiles = nextTiles
-		
+
 		local delay = self.floodStepDuration
 		local nextTime = game.time + delay
 		repeat coroutine.yield() until game.time >= nextTime
@@ -209,7 +209,7 @@ function PSwitch:playerBounce(player)
 	if self.seq ~= 'stand' then return false end
 
 	threads:add(self.trigger, self, self.pos[1], self.pos[2])
-	
+
 	self.seq = 'hit'
 	self.solidFlags = 0
 	self.resetTime = game.time + self.resetDuration

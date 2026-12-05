@@ -8,9 +8,9 @@ local game = require 'base.script.singleton.game'
 local BazookaShot = class(GameObject)
 BazookaShot.sprite = 'supermissile'
 BazookaShot.solidFlags = BazookaShot.SOLID_GRENADE
-BazookaShot.touchFlags = BazookaShot.SOLID_WORLD 
-					+ BazookaShot.SOLID_YES 
-					+ BazookaShot.SOLID_NO 
+BazookaShot.touchFlags = BazookaShot.SOLID_WORLD
+					+ BazookaShot.SOLID_YES
+					+ BazookaShot.SOLID_NO
 					+ BazookaShot.SOLID_GRENADE
 BazookaShot.blockFlags = BazookaShot.SOLID_WORLD
 BazookaShot.useGravity = false
@@ -21,7 +21,7 @@ function BazookaShot:init(args)
 
 	args.pos = {shooter.pos[1], shooter.pos[2] + shooter.bbox.max[2] - .4}
 	BazookaShot.super.init(self, args)
-	
+
 	self:hasBeenKicked(shooter)
 	if shooter.inputUpDown > 0 then
 		self.vel[1] = shooter.inputLeftRight
@@ -34,9 +34,9 @@ function BazookaShot:init(args)
 		end
 	end
 	self.angle = math.deg(math.atan2(self.vel[2], self.vel[1]))
-	
+
 	self.vel[1], self.vel[2] = self.vel[1] * self.speed, self.vel[2] * self.speed
-	
+
 	self.touch = self.activeTouch
 end
 
@@ -54,7 +54,7 @@ end
 
 function BazookaShot:blast()
 	self.touch = nil
-	
+
 	self.sprite = 'missileblast'
 	self.pos[2] = self.pos[2] - 1
 	self.angle = nil
@@ -64,7 +64,7 @@ function BazookaShot:blast()
 	self.touchFLags = 0
 	self.blockFlags = 0
 	self.vel[1], self.vel[2] = 0, 0
-	
+
 	self.removeTime = game.time + 1.25
 end
 

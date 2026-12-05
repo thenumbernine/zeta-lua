@@ -30,10 +30,10 @@ Neko.pushPriority = 1
 function Neko:init(args)
 	Neko.super.init(self, args)
 	self.color = nil	-- don't override player color.  how about always?
-	
+
 	-- TODO in super, in neko/
 	self.health = self.health or self.maxHealth
-	
+
 	self.items = table()
 end
 
@@ -47,29 +47,29 @@ function Neko:setHeld(other)
 	if self.holding and self.holding ~= other then
 
 		self.holding.heldby = nil
-		
+
 		-- revert to class originals
 --		rawset(self.holding, 'solidFlags', self.holdingLastSolidFlags)
 --		rawset(self.holding, 'touchFlags', self.holdingLastTouchFlags)
 --		rawset(self.holding, 'blockFlags', self.holdingLastBlockFlags)
-		
+
 		self.holding = nil
 	end
-	
+
 	if other then
 		-- no grabbing the person who is grabbing you
 		if other.holding == self then return end
-		
+
 		if other.heldby then
 			if other.heldby == self then return end	-- we're already holding it?
 			other.heldby:setHeld(nil)	-- out of their hands!	... without the kick too
 		end
-	
+
 		if other.playerGrab then other:playerGrab(self) end
 		self.holding = other
 		self.holding.heldby = self
-	
-		-- clear collision flags 
+
+		-- clear collision flags
 		-- this assumes only classes set flags and not objects
 		-- TODO getters and setters for custom behavior per-object
 --		self.holdingLastSolidFlags = rawget(self.holding, 'solidFlags')
@@ -78,13 +78,13 @@ function Neko:setHeld(other)
 --		self.holding.solidFlags = 0
 --		self.holding.touchFlags = 0
 --		self.holding.blockFlags = 0
-	
+
 	end
 end
 
 function Neko:updateHeldPosition(holding)
 	holding.pos[2] = self.pos[2] + .125
-	
+
 	holding.drawMirror = self.drawMirror
 	local side
 	if self.climbing then
@@ -115,11 +115,11 @@ function Neko:touch(other, side)
 	-- if you're holding a canSwing object and you jump, don't re-hold it for the next .1 seconds
 	-- implement this as canCarry? in canSwing ...
 	and (not other.canSwing or not (self.swingTime >= game.time - .5 and self.swingTime <= game.time))
-	
+
 	then
 		self:setHeld(other)
 	end
-	
+
 	if other == self.holding then return true end	-- skip push collisions
 end
 
@@ -183,7 +183,7 @@ function Neko:update(dt)
 	else
 		local viewSizeX = (self.viewBBox.max[1] - self.viewBBox.min[1]) / 2
 		local viewSizeY = (self.viewBBox.max[2] - self.viewBBox.min[2]) / 2
-		
+
 		local targetPosX = self.pos[1]
 		local targetPosY = self.pos[2] + .15 * viewSizeY
 
@@ -249,18 +249,18 @@ function Neko:update(dt)
 	local runVel = 8
 	-- climb vel
 	local climbVel = 4
-				
+
 	local moveVel = walkVel
 	local accel = 1
 	local jumpDuration = .05
-	
+
 	if self.climbing then
 		self.useGravity = false
 		self.inputMaxSpeedTime = nil
 	else
 		self.useGravity = true
 	end
-	
+
 
 	--[[ fly hack
 	if self.inputJump then
@@ -271,7 +271,7 @@ function Neko:update(dt)
 		self.useGravity = true
 	end
 	--]]
-	
+
 	-- reattach to world
 	Neko.super.update(self, dt)
 
@@ -297,20 +297,20 @@ function Neko:update(dt)
 	-- empty hands - did the thing we're holding get removed?
 	if self.holding and self.holding.remove then
 		self:setHeld(nil)
-	end	
+	end
 
 	-- full hands - did the thing we're holding get removed?
 	if self.currentItem and self.currentItem.remove then self.currentItem = nil end
 
 	-- TODO need a separate :update() function for when we are being held ':update()' is taken ... for the game updates
 	--if self.currentItem and self.currentItem.update then self.currentItem:update(self, dt) end
-	
+
 	-- if we pushed run1 or run2 ...
 	if (self.inputShoot and not self.inputShootLast)
 	or (self.inputShootAux and not self.inputShootAuxLast)
 	then
 		-- try to pick something up ...
-		
+
 		if not self.holding and self.collidedLeft and not self.touchEntLeft then
 			local x = self.pos[1] + self.bbox.min[1] - .5
 			for y=math.floor(self.pos[2] + self.bbox.min[2]),math.floor(self.pos[2] + self.bbox.max[2]) do
@@ -351,8 +351,8 @@ function Neko:update(dt)
 					if self.holding then break end
 				end
 			end
-		end	
-		
+		end
+
 		-- see if we have a powerup
 		if self.currentItem and self.currentItem.onShoot then
 			self.currentItem:onShoot(self)
@@ -386,7 +386,7 @@ function Neko:update(dt)
 			self.climbing = nil		-- move off of it to fall off!
 		end
 	end
-		
+
 	if self.collidedUp then
 		self.inputJumpTime = nil
 		local y = math.floor(self.pos[2] + self.bbox.max[2] + .5)
@@ -399,7 +399,7 @@ function Neko:update(dt)
 		end
 	end
 
-	
+
 	--[[ check squish
 	do
 		local tile = level:getTile(self.pos[1], self.pos[2])
@@ -411,11 +411,11 @@ function Neko:update(dt)
 		end
 	end
 	--]]
-	
+
 	if self.holding then
 		self.holding.vel[1] = self.vel[1]
 		self.holding.vel[2] = self.vel[2]
-		
+
 		-- if holding the 'use item' button
 		if self.inputRun
 		-- and we aren't holding an item ...
@@ -433,7 +433,7 @@ function Neko:update(dt)
 	do
 		local groundEnt = self.touchEntDown
 		if groundEnt then
---print'here'			
+--print'here'
 			if groundEnt.playerBounce then
 				local didHandleBounce = groundEnt:playerBounce(self)
 				if didHandleBounce ~= false then	-- allow 'nil' to be true.  only 'false' fails
@@ -449,14 +449,14 @@ function Neko:update(dt)
 			end
 		end
 	end
-	
+
 	if self.climbing then
 		self.vel[1] = self.inputLeftRight * climbVel
 		self.vel[2] = self.inputUpDown * climbVel
 	else
 		-- friction when on ground and when not walking ... or when looking up or down
-		if self.onground 
-		and (self.inputLeftRight == 0 or self.inputUpDown < 0) 
+		if self.onground
+		and (self.inputLeftRight == 0 or self.inputUpDown < 0)
 		then
 			self.inputMaxSpeedTime = nil
 			-- friction used to be here but I moved it to Object for everyone
@@ -471,7 +471,7 @@ function Neko:update(dt)
 					if self.inputMaxSpeedTime >= self.timeToMaxSpeed then
 						moveVel = self.maxRunVel
 					end
-						
+
 					if self.onground and (self.inputLeftRight > 0) ~= (self.vel[1] > 0) then
 						self.inputMaxSpeedTime = nil
 					end
@@ -484,15 +484,15 @@ function Neko:update(dt)
 					self.vel[1] = self.vel[1] + (self.friction + accel)
 					if self.vel[1] > moveVel then self.vel[1] = moveVel end
 				end
-				
+
 				self.drawMirror = self.inputLeftRight < 0
 			end
 		end
 	end
-	
+
 	-- if we just hit the ground then see if we're at max vel.  if not then reset the run meter
-	if self.onground 
-	and not self.ongroundLast 
+	if self.onground
+	and not self.ongroundLast
 	then
 		if self.vel[1] ~= self.maxRunVel and self.vel[1] ~= -self.maxRunVel then
 			self.inputMaxSpeedTime = nil
@@ -504,7 +504,7 @@ function Neko:update(dt)
 		local tile = level:getTile(self.pos[1], self.pos[2])
 		self.swimming = tile and tile.canSwim
 	end
-		
+
 	--[[
 	standing: 4
 	walking: 4.5
@@ -513,11 +513,11 @@ function Neko:update(dt)
 	--]]
 	if self.onground or self.climbing or self.swimming then
 		if self.swimming then
-			if (self.inputJump or self.inputJumpAux) 
-			and (self.inputSwimTime + self.swimDelay < game.time) 
+			if (self.inputJump or self.inputJumpAux)
+			and (self.inputSwimTime + self.swimDelay < game.time)
 			then
 				self:playSound('swim')
-			
+
 				self.onground = false
 				self.climbing = nil
 				self.inputJumpTime = game.time
@@ -525,12 +525,12 @@ function Neko:update(dt)
 				self.inputSwimTime = game.time
 			end
 		elseif self.inputJump or (self.holding and self.inputJumpAux) then
-			if not self.inputJumpLast 
-			and not jumpingOnSomething 
-			and self.inputJumpTime < game.time 
+			if not self.inputJumpLast
+			and not jumpingOnSomething
+			and self.inputJumpTime < game.time
 			then
 				self:playSound('jump')
-			
+
 				self.onground = false
 				self.climbing = nil
 				self.inputJumpTime = game.time
@@ -644,7 +644,7 @@ function Neko:getShootPosVel(shot)
 		if (not self.onground or self.climbing) and self.inputLeftRight == 0 and self.inputUpDown < 0 then
 			dir[1] = 0
 		end
-	end	
+	end
 	dir = dir:normalize()
 	local vel = dir * shot.shotSpeed
 	return pos, vel
@@ -669,7 +669,7 @@ function Neko:die()
 	self.dead = true
 	self.respawnTime = game.time + 1
 	self.vel[1], self.vel[2] = 0, 20
-	
+
 --	Neko.super.die(self)
 end
 
@@ -707,10 +707,10 @@ function Neko:draw(R, viewBBox, holdOverride)
 	if self.touchEntDown then
 		vx = vx - self.touchEntDown.vel[1]
 	end
-	
+
 	if self.dead then
 		self.seq = 'die'
-		self.drawMirror = bit.band(math.floor(game.time * 8), 1) == 1
+		self.drawMirror = math.floor(game.time * 8) & 1 == 1
 	else
 		if self.climbing then
 			if self.vel[1] ~= 0 or self.vel[2] ~= 0 then
@@ -746,7 +746,7 @@ function Neko:draw(R, viewBBox, holdOverride)
 			end
 		end
 	end
-	
+
 	if self.holding and not holdOverride then
 		-- update position
 		self:updateHeldPosition(self.holding)

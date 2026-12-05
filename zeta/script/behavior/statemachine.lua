@@ -1,12 +1,12 @@
 local class = require 'ext.class'
 local game = require 'base.script.singleton.game'
-		
+
 local function stateMachineBehavior(parentClass)
 	local StateMachineTemplate = class(parentClass)
 
 	--StateMachineTemplate.initialState = nil
 	StateMachineTemplate.states = {}
-	
+
 	function StateMachineTemplate:init(args, ...)
 		StateMachineTemplate.super.init(self, args, ...)
 		self:setState(self.initialState)
@@ -16,7 +16,7 @@ local function stateMachineBehavior(parentClass)
 		if state and not self.states[state] then
 			error("failed to find state named "..tostring(state))
 		end
-		
+
 		local oldState = self.states[self.state]
 		if oldState and oldState.leave then oldState.leave(self, ...) end
 		self.state = state
@@ -40,8 +40,8 @@ local function stateMachineBehavior(parentClass)
 			end
 		end
 	end
-	
-	return StateMachineTemplate 
+
+	return StateMachineTemplate
 end
 
 return stateMachineBehavior

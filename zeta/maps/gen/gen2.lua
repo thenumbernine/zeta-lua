@@ -90,7 +90,7 @@ Node.fgTile = emptyFgTile
 
 function Node:init(args)
 	self.pt = args and vec2(table.unpack(args.pt)) or vec2()
-	self.radius = args and args.radius or nil 
+	self.radius = args and args.radius or nil
 end
 
 function Node:paint()
@@ -104,7 +104,7 @@ function Node:paint()
 	editor.brushTileHeight = self.radius
 	editor.smoothWhilePainting = true
 	editor.smoothBorder = 2
-	
+
 	editor.paintBrush.paint(editor, math.floor(self.pt[1])+1, math.floor(self.pt[2])+1)
 end
 
@@ -193,7 +193,7 @@ local startPos
 local startRoom
 local startRoomSize = 13	-- view width minus a few
 do
-	
+
 	local l = startRoomSize + wallBuffer
 	startPos = vec2(math.random(l, level.size[1]-l-1), math.random(l, level.size[2]-l-1))
 
@@ -234,7 +234,7 @@ do
 	--local theta = math.random() * 2 * math.pi
 	local theta = math.random(0,1) * math.pi
 	local r1 = constrainToMap(vec2(math.cos(theta), math.sin(theta)) * startRoomSize + startPos)
-		
+
 	if r1[2] > startPos[2] then
 		-- put some platforms leading up to the path
 		Path:fromLine(startPos, r1):buildPlatforms()
@@ -253,7 +253,7 @@ do
 	path:paint()
 
 	-- and draw another room
-	
+
 end
 
 

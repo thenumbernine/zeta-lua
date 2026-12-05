@@ -69,9 +69,9 @@ return {
 			climb_fwd={'climb1_fwd', 'climb2_fwd', freq=4},
 		},
 	},
-	
+
 		-- enemies
-	
+
 	{
 		name='goomba',
 		dir='goomba',
@@ -99,7 +99,7 @@ return {
 	{name='ballnchain', dir='ballnchain'},
 
 		-- items
-	
+
 	{
 		name='wings',
 		dir='wings',
@@ -114,7 +114,7 @@ return {
 	{name='shotgun', dir='shotgun'},
 
 	{name='supermissile', dir='supermissile'},
-	
+
 	{
 		name='missileblast',
 		dir='missileblast',
@@ -127,7 +127,7 @@ return {
 	},
 
 		-- objects
-	
+
 
 	{name='explosive', dir='explosive'},
 	{
@@ -150,9 +150,9 @@ return {
 	{name='exitball', dir='exitball'},
 	{name='door', dir='door'},
 	{name='puff', dir='puff'},
-	
+
 	-- tiles:
-	
+
 	{
 		name='coin',
 		dir='coin',
@@ -170,13 +170,13 @@ return {
 			spin={'spin1', 'spin2', 'spin3', 'stand', freq=8},
 		},
 	},
-	{	
+	{
 		name='pickupblock',
 		dir='pickupblock',
 		frames={
 			-- TODO make use of palettes
-			yellow='../spinblock/spinblock.png',	
-			-- TODO red too			
+			yellow='../spinblock/spinblock.png',
+			-- TODO red too
 		},
 		seqs={
 			pickedup={'stand', 'yellow', freq=16},

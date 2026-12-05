@@ -30,12 +30,12 @@ function Berry:update(...)
 		-- pro?  eh realism?  looks better?
 		-- con?  you don't immediately grab the next available branch/fruit after picking
 		--heldby.currentItem = self
-		
+
 		self.solidFlags = 0
 		self.blockFlags = 0
 		self.touchFlags = 0
 		self.inInventory = true
-	
+
 		-- also unlink from spawnInfo, and after some time have the spawnInfo respawn a berry
 		local spawnInfo = self.spawnInfo
 		if spawnInfo then
@@ -77,7 +77,7 @@ BerryShot.drawCenter = {.5, .5}
 
 function BerryShot:init(...)
 	BerryShot.super.init(self, ...)
-	
+
 	--self.angle = self.shooter.weapon.angle
 	--self.drawMirror = self.shooter.weapon.drawMirror
 	self.angle = math.deg(math.atan2(self.vel[2], self.vel[1]))
@@ -88,8 +88,8 @@ function BerryShot:init(...)
 end
 
 BerryShot.solidFlags = BerryShot.SOLID_SHOT
-BerryShot.touchFlags = bit.bor(BerryShot.SOLID_WORLD, BerryShot.SOLID_YES)	-- don't SOLID_NO = don't block by items
-BerryShot.blockFlags = bit.bor(BerryShot.SOLID_WORLD, BerryShot.SOLID_YES)
+BerryShot.touchFlags = BerryShot.SOLID_WORLD | BerryShot.SOLID_YES	-- don't SOLID_NO = don't block by items
+BerryShot.blockFlags = BerryShot.SOLID_WORLD | BerryShot.SOLID_YES
 
 function BerryShot:touchTile(tileType, side, plane, x, y)
 	self.remove = true
@@ -98,11 +98,11 @@ end
 function BerryShot:touch(other, side)
 	if self.remove then return true end
 	if other == self.shooter then return true end	-- don't hit shooter
-	
+
 	-- TODO don't rely on this for avoiding shot/berry collision ...
 	-- use the collision flags intead ...
-	if other and other:isa(Berry) then return true end	
-	
+	if other and other:isa(Berry) then return true end
+
 	if other.takeDamage then
 		other:takeDamage(self.damage, self.shooter, self, side)
 	end
@@ -120,7 +120,7 @@ Berry.drawOffset = vec2(.5, .75)
 function Berry:onShoot(shooter)
 	-- wait for button press (not hold)
 	if not (shooter.inputRun and not shooter.inputRunLast) then return end
-	
+
 	-- remove self from shooter inventory
 	self.remove = true
 
@@ -129,7 +129,7 @@ function Berry:onShoot(shooter)
 	local shot = BerryShot{
 		shooter = shooter,
 		pos = pos,
-		vel = vel, 
+		vel = vel,
 	}
 	shot.sprite = self.sprite
 end

@@ -10,7 +10,7 @@ SpinTile.seq = 'stand'
 SpinTile.solid = true
 
 function SpinTile:onHit(other, x, y)
-	-- hit everything above this tile	
+	-- hit everything above this tile
 	game:hitAllOnTile(x, y+1, other)
 
 	local SpinBlock = require 'mario.script.obj.spinblock'

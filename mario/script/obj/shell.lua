@@ -23,12 +23,12 @@ Shell.bbox = box2(-.35, 0, .35, .7)
 function Shell:update(dt)
 	local level = game.level
 	Shell.super.update(self, dt)
-	
+
 	if self.dead then return end
-	
+
 	if not self.heldby then
 		--self.canCarry = self.dir == 0
-		
+
 		-- special for koopas
 		if self.enterShellTime then
 			if self.dir ~= 0 then
@@ -38,7 +38,7 @@ function Shell:update(dt)
 					if self.heldby then
 						self.heldby:setHeld(nil, false)
 					end
-				
+
 					-- TODO keep track of what type we started as
 					local Koopa = require 'mario.script.obj.koopa'	-- no require loops
 					setmetatable(self, Koopa)
@@ -77,7 +77,7 @@ if a shell touches something when the shell has nonzero velocity
 
 function Shell:touch(other, side)
 	if Shell.super.touch(self, other, side) then return true end
-	
+
 	if not self.heldby then
 		if self.dir == 0 then -- stationary
 			if Player:isa(other) then
@@ -100,9 +100,9 @@ function Shell:touch(other, side)
 			end
 		else -- the shell is kicked and moving
 			-- be generous to the player -- let him bounce
-			if Player:isa(other) and other.pos[2] > self.pos[2] then 
+			if Player:isa(other) and other.pos[2] > self.pos[2] then
 				return false
-			end	
+			end
 			-- moving collision
 			if self.vel[1] ~= 0 then
 				if other.hitByShell then
@@ -113,8 +113,8 @@ function Shell:touch(other, side)
 			return true
 		end
 	else -- hold a shell and walk into an object
-		if other.hitByShell 
-		and other ~= self.heldby 
+		if other.hitByShell
+		and other ~= self.heldby
 		then
 			other:hitByShell(self)
 			self:playSound('kick')
@@ -125,12 +125,12 @@ function Shell:touch(other, side)
 end
 
 function Shell:touchTile(tileType, side, normal, x, y)
-	if not self.heldby 
+	if not self.heldby
 	and ((self.dir ~= 0 and math.floor(self.pos[2]) == y) or side == 'up')
 	then
-		if tileType 
-		and tileType.solid 
-		and tileType.onHit 
+		if tileType
+		and tileType.solid
+		and tileType.onHit
 		then
 			tileType:onHit(self, x, y)
 		end
@@ -165,10 +165,10 @@ end
 
 function Shell:die()
 	self.canCarry = false
-	
-	-- do this first so we can claer our flags later without carry interfering	
+
+	-- do this first so we can claer our flags later without carry interfering
 	if self.heldby then self.heldby:setHeld(nil) end
-	
+
 	-- WalkEnemy:die() ... consider super'ing
 	self.solidFlags = 0
 	self.touchFlags = 0
@@ -202,7 +202,7 @@ function Shell:draw(R, viewBBox, ...)
 
 	local shaking
 
-	if self.dir ~= 0 then 
+	if self.dir ~= 0 then
 		self.seq = 'spin'
 	else
 		if self.enterShellTime then
@@ -212,15 +212,15 @@ function Shell:draw(R, viewBBox, ...)
 			self.seq = 'stand'
 		end
 	end
-	
+
 	local shift
 	if shaking then
 		shift = (math.floor(os.clock() * 32) % 2) * .1
 		self.pos[1] = self.pos[1] + shift
 	end
-	
+
 	Shell.super.draw(self, R, viewBBox, ...)
-	
+
 	if shaking then
 		self.pos[1] = self.pos[1] - shift
 	end

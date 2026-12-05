@@ -10,10 +10,10 @@ end
 -- TODO maybe built-in smoothing?
 function ZetaLevel:clearTileAndBreak(x,y, other)
 	assert(x >= 1 and y >= 1 and x <= self.size[1] and y <= self.size[2])
-	
+
 	other:playSound'explode1'
 
-	--[[ deathtopieces-like behavior 
+	--[[ deathtopieces-like behavior
 	local tileIndex = self.fgTileMap[(x-1)+self.size[1]*(y-1)]
 	self.tileMap[(x-1)+self.size[1]*(y-1)] = 0
 	self.fgTileMap[(x-1)+self.size[1]*(y-1)] = 0

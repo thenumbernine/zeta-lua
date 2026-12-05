@@ -25,7 +25,7 @@ function BossGeemer:calcVelForJump(delta)
 	--[[ delta is the vector from the geemer to the player
 	delta[1] = vel[1]*t
 	delta[2] = vel[2]*t + .5*game.gravity*t^2
-	
+
 	TODO factor in max-fall-vel now that i'm using that
 	--]]
 	local t = 1 -- desired time til impact
@@ -57,15 +57,15 @@ end
 
 BossGeemer.maxSpawnedGeemers = 20
 function BossGeemer:spawnSomeGeemers(n)
-	
+
 	for i=#self.spawnedGeemers,1,-1 do
 		if self.spawnedGeemers[i].remove then
 			self.spawnedGeemers:remove(i)
 		end
 	end
-	
+
 	if #self.spawnedGeemers > self.maxSpawnedGeemers then return end
-	
+
 	local level = game.level
 	local xmin = math.floor(self.pos[1] / level.mapTileSize[1]) * level.mapTileSize[1] + 1
 	local xmax = xmin + level.mapTileSize[1] - 2

@@ -113,7 +113,7 @@ function Object:update(dt)
 	local gravity = game.gravity
 	local maxVel = game.maxVel
 	local maxFallVel = game.maxFallVel	-- optional
-	
+
 	-- speed limit
 	if self.vel[1] < -maxVel then self.vel[1] = -maxVel end
 	if self.vel[1] > maxVel then self.vel[1] = maxVel end
@@ -126,19 +126,19 @@ function Object:update(dt)
 		maxFallVel = maxFallVel and maxFallVel * .1
 		--self.vel[2] = self.vel[2] * .1
 	end
-	
+
 	if self.useGravity then
 		self.vel[2] = self.vel[2] + gravity * dt
-	
+
 		-- special falling speed
 		if maxFallVel then
 			if self.vel[2] < -maxFallVel then self.vel[2] = -maxFallVel end
 		end
 	end
-	
+
 	local moveX = self.vel[1] * dt
 	local moveY = self.vel[2] * dt
-	
+
 	if self.touchEntDown then
 		moveX = moveX + self.touchEntDown.pos[1] - self.touchEntDown.lastpos[1]
 		moveY = moveY + self.touchEntDown.pos[2] - self.touchEntDown.lastpos[2]
@@ -154,9 +154,9 @@ function Object:update(dt)
 	self.touchEntDown = nil
 	self.touchEntLeft = nil
 	self.touchEntRight = nil
-	
+
 	self:move(moveX, moveY)
-	
+
 	if self.onground then
 		if self.vel[1] > 0 then
 			self.vel[1] = self.vel[1] - self.friction
@@ -166,7 +166,7 @@ function Object:update(dt)
 			if self.vel[1] > 0 then self.vel[1] = 0 end
 		end
 	end
-	
+
 	-- animation next cycle
 
 	if self.sprite and self.seq then
@@ -288,7 +288,7 @@ Object.collisionEpsilon = collisionEpsilon
 
 local function testBoxBox(self, testStuck, bxmin, bymin, bxmax, bymax, dt, dx, dy)
 	if dt == 0 then return dt end
-	
+
 	local side
 
 --local print = require 'zeta.script.obj.hero':isa(self) and print or function() end
@@ -334,9 +334,9 @@ local function testBoxBox(self, testStuck, bxmin, bymin, bxmax, bymax, dt, dx, d
 			side = sideY
 		end
 --print('stuck with box:',box2(bxmin,bymin,bxmax,bymax))
-	
+
 	else
-	
+
 		-- not yet touching, see if our step is touching
 		local dtx = dt	-- time to x collision
 		local sideX
@@ -423,7 +423,7 @@ local function buildTileTypePoly(tileType)
 	-- or pass the tiletype itself, and cache the poly based on / within the tile type
 	local vtxs = table()
 	local planes = table()
-		
+
 	-- find what bbox vtxs are inside the plane
 	local bll = clipPlane[3] <= 0
 	local blr = clipPlane[1] + clipPlane[3] <= 0
@@ -442,7 +442,7 @@ local function buildTileTypePoly(tileType)
 	-- x = -(by+c)/a
 	-- for y=0: x=-c/a
 	-- for y=1: x=-(b+c)/a
-	
+
 	local fracleft = -clipPlane[3] / clipPlane[2]	-- x=0
 	local fracright = -(clipPlane[1] + clipPlane[3]) / clipPlane[2]	-- x=1
 	local fracdown = -clipPlane[3] / clipPlane[1]	-- y=0
@@ -722,7 +722,7 @@ local function testBoxSlope(self, testStuck, x, y, tileType, dt, dx, dy)
 			dt = 0		-- stuck
 		end
 	end
-		
+
 	-- if dt == 0 then -- all our dtv tests are dtv < dt -- so we can't hit anything else
 	if dt > 0 then
 		-- not moving?
@@ -748,7 +748,7 @@ local function testBoxSlope(self, testStuck, x, y, tileType, dt, dx, dy)
 				-- hitting lower right corner on the bottom plane
 				-- plane dot delta says it should be hitting
 				-- but the corner ... technically can't hti that
-			
+
 				-- testing plane normal to move delta is a good idea
 				local planeDotDelta = plane[1] * dx + plane[2] * dy
 
@@ -765,7 +765,7 @@ local function testBoxSlope(self, testStuck, x, y, tileType, dt, dx, dy)
 								local vx = self.pos[1] + (xminmax == 1 and self.bbox.min[1] or self.bbox.max[1])
 								local vy = self.pos[2] + (yminmax == 1 and self.bbox.min[2] or self.bbox.max[2])
 --print('testing self vtx ['..vx..','..vy..']')
-						
+
 								local vabx = vb[1] - va[1]
 								local vaby = vb[2] - va[2]
 								-- vx + dtv * dx = va[1] + s * vabx
@@ -829,7 +829,7 @@ local function testBoxSlope(self, testStuck, x, y, tileType, dt, dx, dy)
 --print('found x collision at dt',dt,'normal',table.unpack(bestNormal))
 					end
 				end
-				
+
 				local dty
 				if dy < 0 then
 					-- bottom of self
@@ -878,7 +878,7 @@ end
 function Object:move_sub(dx,dy)
 
 --local print = require 'zeta.script.obj.hero':isa(self) and print or function() end
-	
+
 	-- make sure you can't hit an object twice in the same movement
 	-- needed for movements that start inside non-solid objects
 	-- TODO less allocations here
@@ -911,20 +911,20 @@ function Object:move_sub(dx,dy)
 	  if math.abs(dx) < collisionEpsilon then dx = 0 end
 	  if math.abs(dy) < collisionEpsilon then dy = 0 end
 --print('dx,dy after epsilon test:',vec2(dx,dy))
-		
+
 		local side
 		local normal
 		local touchedObj
 		local touchedTileType
 		local touchedTileX, touchedTileY
-		
+
 		-- get combined bbox of current bbox and destination bbox
 		local cxmin = self.pos[1] + self.bbox.min[1] + math.min(dt * dx,0)
 		local cymin = self.pos[2] + self.bbox.min[2] + math.min(dt * dy,0)
 		local cxmax = self.pos[1] + self.bbox.max[1] + math.max(dt * dx,0)
 		local cymax = self.pos[2] + self.bbox.max[2] + math.max(dt * dy,0)
 --print('testing entire bbox',box2(cxmin,cymin,cxmax,cymax))
-		
+
 		local xmin = math.floor(cxmin)-1
 		local ymin = math.floor(cymin)-1
 		local xmax = math.floor(cxmax)+1
@@ -939,13 +939,13 @@ function Object:move_sub(dx,dy)
 			if xmax > level.size[1] then xmax = level.size[1] end
 			if ymin < 1 then ymin = 1 end
 			if ymax > level.size[2] then ymax = level.size[2] end
-			
+
 			-- if we can collide with the world
 			-- I'm not checking touchFlags because allowing touching non-blocking tiles
 			--  would mean rechecking tiles with certain tiles (previously checked, touched, and non-blocked) excluded
 			-- which I don't have support for, nor see a use for
 			-- I'm thinking of getting rid of tile.touch anyways.
-			if bit.band(self.blockFlags, Object.SOLID_WORLD) ~= 0 then
+			if self.blockFlags & Object.SOLID_WORLD ~= 0 then
 
 			-- test world
 --print('clamped tile bounds to',box2(xmin,ymin,xmax,ymax))
@@ -1013,7 +1013,7 @@ function Object:move_sub(dx,dy)
 					end
 				end
 			end
-				
+
 			-- test objs
 			for x=xmin,xmax do
 				local col = level.objsAtTile[x]
@@ -1021,16 +1021,16 @@ function Object:move_sub(dx,dy)
 					for y=ymin,ymax do
 						local tile = col[y]
 						if tile then
-							
+
 							for _,obj in ipairs(tile.objs) do
 								-- don't collide self with self
 								if not obj.remove
 								and obj ~= self
 								-- only collide if we will can touch or be blocked by them
-								and (bit.band(self.touchFlags, obj.solidFlags) ~= 0
-									or bit.band(obj.touchFlags, self.solidFlags) ~= 0
-									or bit.band(self.blockFlags, obj.solidFlags) ~= 0
-									--or bit.band(obj.blockFlags, self.solidFlags) ~= 0
+								and (self.touchFlags & obj.solidFlags ~= 0
+									or obj.touchFlags & self.solidFlags ~= 0
+									or self.blockFlags & obj.solidFlags ~= 0
+									--or obj.blockFlags & self.solidFlags ~= 0
 								)
 								-- only collide objects touching the combined bbox
 								and cxmin <= obj.pos[1] + obj.bbox.max[1]
@@ -1041,7 +1041,7 @@ function Object:move_sub(dx,dy)
 								and (not objsTested or not table.find(objsTested, obj))
 								then
 					--avgNumTestsPerObj = avgNumTestsPerObj + 1
-									
+
 									local newSide
 									dt, newSide = testBoxBox(
 										self,
@@ -1105,12 +1105,12 @@ function Object:move_sub(dx,dy)
 				if self.remove then return end
 				-- TODO tile touch callbacks?
 			end
-			
+
 --print('touchedObj is',touchedObj)
 			if touchedObj then
 --print('checking self.touchFlags',self.touchFlags,'vs touchedObj.solidFlags',touchedObj.solidFlags)
-				if bit.band(self.touchFlags, touchedObj.solidFlags) ~= 0
-				or bit.band(touchedObj.touchFlags, self.solidFlags) ~= 0
+				if self.touchFlags & touchedObj.solidFlags ~= 0
+				or touchedObj.touchFlags & self.solidFlags ~= 0
 				then
 --print('running touches based on priority. self.touchPriority=',self.touchPriority,'touchedObj.touchPriority=',touchedObj.touchPriority)
 					local opposite = oppositeSide[lside] or error("can't find opposite side for side "..tostring(side))
@@ -1125,7 +1125,7 @@ function Object:move_sub(dx,dy)
 --print('after calling touch, dontblock=',dontblock)
 				end
 			end
-			
+
 			-- flags of who we're touching.  or WORLD if we're touching the world.
 			local touchedSolidFlags = touchedObj and touchedObj.solidFlags or Object.SOLID_WORLD
 			local touchedBlockFlags = touchedObj and touchedObj.blockFlags or 0
@@ -1133,8 +1133,8 @@ function Object:move_sub(dx,dy)
 			-- if the touch didn't override the blocking
 			if not dontblock
 			-- if we're supposed to be blocked by this entity
-			and (bit.band(self.blockFlags, touchedSolidFlags) ~= 0
-				--or bit.band(touchedBlockFlags, self.solidFlags) ~= 0
+			and (self.blockFlags & touchedSolidFlags ~= 0
+				--or touchedBlockFlags & self.solidFlags ~= 0
 			)
 			then
 				-- TODO push objects out of the way
@@ -1153,7 +1153,7 @@ function Object:move_sub(dx,dy)
 					self.vel[2] = self.vel[2] - normal[2] * vDotN
 --print('self.vel is now',self.vel[1],self.vel[2])
 				end
-			
+
 --print('delta',dx,dy)
 				local deltaDotN = dx * normal[1] + dy * normal[2]
 --print('delta dot normal',deltaDotN)
@@ -1164,7 +1164,7 @@ function Object:move_sub(dx,dy)
 --print('delta is now',dx,dy)
 				end
 			end
-			
+
 			-- don't check this object/tile again
 			-- that way if it can be passed through
 			-- then the next traceline won't check it
@@ -1231,15 +1231,15 @@ Object.touch = nil -- function(other, side)
 
 function Object:draw(R, viewBBox, holdOverride)
 	if not self.sprite then return end
-	
+
 	-- heldby means re-rendering the obj to keep it in frame sync with the player
 	if self.heldby and not holdOverride then return end
-		
+
 	local level = game.level
 	if level then
 		level.currentFrame = nil
 	end
-	
+
 	local tex
 	if self.tex then
 		tex = self.tex
@@ -1265,7 +1265,7 @@ function Object:draw(R, viewBBox, holdOverride)
 	else
 		uBias, uScale = 0, 1
 	end
-	
+
 	local vBias, vScale
 	if self.drawFlipped then
 		vBias, vScale = 0,1
@@ -1328,7 +1328,7 @@ function Object:playSound(name, volume, pitch)
 		end
 	end
 	if closestDistSq > game.maxAudioDist * game.maxAudioDist then return end
-	
+
 	local sound = sounds:load(name..'.wav')
 	if not sound then return end
 
